@@ -1,0 +1,22 @@
+{
+  "name": "theme",
+  "sessionId": "11111111-aaaa-4bbb-8ccc-000000000001",
+  "branch": null,
+  "worktree": null,
+  "status": "working",
+  "contextPct": 22,
+  "lastStep": "Edit",
+  "question": null,
+  "checks": [],
+  "lastFromAlpha": null,
+  "updatedAt": "${NOW-2M}",
+  "kind": "build",
+  "cwd": "${FIXTURE}/projects/demo-shop",
+  "dependsOn": [],
+  "fields": [],
+  "report": null,
+  "lastProgressAt": "${NOW-40M}",
+  "rejections": 0,
+  "model": "sonnet",
+  "cost": { "usd": 0.91, "pups": 2, "running": 2, "models": ["claude-sonnet-5-5"] }
+}

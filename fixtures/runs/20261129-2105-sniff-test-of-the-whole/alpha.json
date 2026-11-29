@@ -1,0 +1,15 @@
+{
+  "contextPct": 15,
+  "usage": {
+    "fiveHour": 29,
+    "week": 4,
+    "resetsAt": "2026-11-30T00:10:00.000Z"
+  },
+  "paused": null,
+  "sessionName": "55555555-5555-4555-8555-555555555555",
+  "heartbeat": "2026-11-29T21:29:03.611Z",
+  "notified": {
+    "noNew": false,
+    "handover": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "pack": "title",
+  "approved": true,
+  "notes": "All criteria met: briefed outputs verified by hand, npm test 15/15 green (baseline 8 + 7 new), tree clean, scope limited to src/title.mjs and test/title.test.mjs.",
+  "commit": "27eb3dd",
+  "piece": null,
+  "at": "2026-11-28T22:38:02.773Z",
+  "round": 2,
+  "rejections": 0
+}

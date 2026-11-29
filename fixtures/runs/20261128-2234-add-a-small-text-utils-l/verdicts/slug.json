@@ -1,0 +1,10 @@
+{
+  "pack": "slug",
+  "approved": true,
+  "notes": "All criteria met: outputs verified by hand (strasse, oresund, aeble, creme-brulee, empty), npm test 8/8 green vs baseline 1, tree clean, scope limited to src/slug.mjs and test/slug.test.mjs.",
+  "commit": "99be454",
+  "piece": null,
+  "at": "2026-11-28T22:36:40.239Z",
+  "round": 3,
+  "rejections": 1
+}

@@ -1,0 +1,49 @@
+{
+  "name": "bugs",
+  "sessionId": "44444444-4444-4444-8444-444444444444",
+  "branch": null,
+  "worktree": null,
+  "status": "approved",
+  "contextPct": 10,
+  "lastStep": "SendMessage",
+  "question": null,
+  "checks": [],
+  "lastFromAlpha": "Approved. Coverage: every file in the scope is named as read, with title.mjs and pricing.min.js reported clean. I ran all four scenarios myself on HEAD f2069e4: average([2,4]) = 6 and average([5]) = Infinity (B1); total(4,3) = 7 (B2); slug('Łódź') = 'odz', slug('błąd') = 'b-ad' (B3); GET /?x=1 on the running server = 404 while GET / = 200 (B4). The confirm notes say what each pup read or ran, and B1 and B2 have a second pup. Severities stand: high, high, medium, low. Nothing more to do.",
+  "blocksInRow": 0,
+  "totalBlocks": 0,
+  "progressSinceBlock": false,
+  "userStop": false,
+  "updatedAt": "2026-11-29T21:28:39.827Z",
+  "kind": "check",
+  "cwd": "${FIXTURE}/projects/demo-shop",
+  "dependsOn": [],
+  "fields": [],
+  "report": "docs/release/sniff-probe/bugs.md",
+  "lastProgressAt": "2026-11-29T21:22:54.024Z",
+  "baseline": null,
+  "pinned": null,
+  "rejections": 0,
+  "model": "sonnet",
+  "verify": null,
+  "evidence": null,
+  "headAtStart": "f2069e4b1adf2e104ad75840ce1c642b52493868",
+  "pupsAtStart": 0,
+  "notified": {
+    "handover": false
+  },
+  "usage": {
+    "fiveHour": 28,
+    "week": 4,
+    "at": "2026-11-29T21:23:11.411Z"
+  },
+  "cost": {
+    "usd": 1.1816075999999998,
+    "pups": 4,
+    "running": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "alphaMessage": "Answer to your question about the pup count. The mod counts a pup only when its start goes through the mod's spawn hook and comes back (hooks/lib/pack.ts: `cost.pups` +1 per start; `done` needs cost.pups >= number of findings). Your pack file says cost.pups = 2, so two of your four starts were not counted (the failed start with the signal error and probably one beside it). You cannot tell which two, and it does not matter: the gate only counts.\n\nDo this: start two more confirm pups (model sonnet), ONE AFTER ANOTHER, each in a message of its own, not in parallel. Use them for the two high findings, B1 and B2, with exactly the brief's prompt (claim, where, scenario; no reasoning of yours). Wait for the first to finish before you start the second. Add what each one saw to that finding's confirmNote (keep the first pup's note, append \"Second pup: ...\"); set confirmed by what the pups say. Then call `done` again. If `done` still reports fewer pups than findings after that, do not start more: call `ask_alpha` with the exact reply text.",
+  "signedCommit": null
+}

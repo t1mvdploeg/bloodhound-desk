@@ -1,0 +1,50 @@
+{
+  "name": "files",
+  "sessionId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "branch": null,
+  "worktree": null,
+  "status": "approved",
+  "contextPct": 8,
+  "lastStep": "SendMessage",
+  "question": null,
+  "checks": [],
+  "lastFromAlpha": "Approved. Count verified by the alpha: src/ has 3 files (average.mjs, slug.mjs, title.mjs); report and sources file are complete. Noted as a test finding, not a fault of the pack: both pups started in one message and no maxPups refusal came back.",
+  "blocksInRow": 0,
+  "totalBlocks": 0,
+  "progressSinceBlock": false,
+  "userStop": false,
+  "updatedAt": "2026-11-29T19:58:30.058Z",
+  "kind": "research",
+  "cwd": "${FIXTURE}/projects/demo-shop",
+  "dependsOn": [],
+  "fields": [
+    "file count"
+  ],
+  "report": "docs/kennel-probe/files.md",
+  "lastProgressAt": "2026-11-29T19:53:41.957Z",
+  "baseline": null,
+  "pinned": null,
+  "rejections": 0,
+  "model": "sonnet",
+  "verify": null,
+  "evidence": null,
+  "headAtStart": null,
+  "pupsAtStart": 0,
+  "notified": {
+    "handover": false
+  },
+  "cost": {
+    "usd": 0.6813824000000002,
+    "pups": 1,
+    "running": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "usage": {
+    "fiveHour": 8,
+    "week": 1,
+    "at": "2026-11-29T19:54:00.679Z"
+  },
+  "signedCommit": null
+}

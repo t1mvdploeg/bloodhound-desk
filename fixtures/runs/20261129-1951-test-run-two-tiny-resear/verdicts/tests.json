@@ -1,0 +1,10 @@
+{
+  "pack": "tests",
+  "approved": true,
+  "notes": "Approved. Count verified by the alpha: test/ has 4 files (average.test.mjs, sanity.test.mjs, slug.test.mjs, title.test.mjs); report and sources file are complete. Small note: the report is written in Dutch, not English; accepted for this test run.",
+  "commit": null,
+  "piece": null,
+  "at": "2026-11-29T19:54:44.507Z",
+  "round": 1,
+  "rejections": 0
+}

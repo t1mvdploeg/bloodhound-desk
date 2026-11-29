@@ -1,0 +1,22 @@
+{
+  "name": "store",
+  "sessionId": "22222222-aaaa-4bbb-8ccc-000000000002",
+  "branch": null,
+  "worktree": null,
+  "status": "waiting",
+  "contextPct": 15,
+  "lastStep": "SendMessage",
+  "question": "Should the choice be saved per user or per device?",
+  "checks": [],
+  "lastFromAlpha": "Keep the default light until the tests pack is done.",
+  "updatedAt": "${NOW-2M}",
+  "kind": "build",
+  "cwd": "${FIXTURE}/projects/demo-shop",
+  "dependsOn": [],
+  "fields": [],
+  "report": null,
+  "lastProgressAt": "${NOW-5M}",
+  "rejections": 0,
+  "model": "sonnet",
+  "cost": { "usd": 0.42, "pups": 0, "running": 0, "models": ["claude-sonnet-5-5"] }
+}

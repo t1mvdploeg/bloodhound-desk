@@ -1,0 +1,15 @@
+{
+  "scope": "flow order-total on http://127.0.0.1:4791 at desktop",
+  "items": [
+    {
+      "id": "Q1",
+      "title": "Total is price + quantity (7) instead of price x quantity (12)",
+      "where": "order-total/step 3",
+      "severity": "high",
+      "evidence": "docs/release/sniff-probe/order-total/02-total.jpg",
+      "scenario": "Open the page, with Price per item 4 and Quantity 3 click Calculate total. Expected Total: 12; page shows Total: 7.",
+      "confirmed": true,
+      "confirmNote": "Pup (Sonnet 5.5) with 4 and 3 clicked Calculate total and saw Total: 7 instead of 12 (4+3 instead of 4x3). Screenshot order-total/Q1-confirm.jpg"
+    }
+  ]
+}

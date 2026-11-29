@@ -1,0 +1,48 @@
+{
+  "name": "order-total",
+  "sessionId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+  "branch": null,
+  "worktree": null,
+  "status": "approved",
+  "contextPct": 9,
+  "lastStep": "mcp__claude-in-chrome__tabs_context_mcp",
+  "question": null,
+  "checks": [],
+  "lastFromAlpha": "Approved. The flow was walked to its end (3 steps). I opened 02-total.jpg and Q1-confirm.jpg myself: both show price 4, quantity 3 and \"Total: 7\" after the click, where 12 was expected, so the steps match the screenshots and the pup's confirmation names the screen it saw. Severity high fits a wrong number. Make sure every tab you opened is closed.",
+  "blocksInRow": 0,
+  "totalBlocks": 0,
+  "progressSinceBlock": true,
+  "userStop": false,
+  "updatedAt": "2026-11-29T21:28:39.945Z",
+  "kind": "check",
+  "cwd": "${FIXTURE}/projects/demo-shop",
+  "dependsOn": [],
+  "fields": [],
+  "report": "docs/release/sniff-probe/order-total.md",
+  "lastProgressAt": "2026-11-29T21:22:22.978Z",
+  "baseline": null,
+  "pinned": null,
+  "rejections": 0,
+  "model": "sonnet",
+  "verify": null,
+  "evidence": "screens",
+  "headAtStart": "f2069e4b1adf2e104ad75840ce1c642b52493868",
+  "pupsAtStart": 0,
+  "notified": {
+    "handover": false
+  },
+  "usage": {
+    "fiveHour": 27,
+    "week": 4,
+    "at": "2026-11-29T21:20:08.414Z"
+  },
+  "cost": {
+    "usd": 0.8372962999999998,
+    "pups": 1,
+    "running": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "signedCommit": null
+}

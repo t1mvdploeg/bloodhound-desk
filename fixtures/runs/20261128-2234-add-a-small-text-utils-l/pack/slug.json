@@ -1,0 +1,45 @@
+{
+  "name": "slug",
+  "sessionId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+  "branch": null,
+  "worktree": null,
+  "status": "approved",
+  "contextPct": 8,
+  "lastStep": "SendMessage",
+  "question": null,
+  "checks": [],
+  "lastFromAlpha": "All criteria met: outputs verified by hand (strasse, oresund, aeble, creme-brulee, empty), npm test 8/8 green vs baseline 1, tree clean, scope limited to src/slug.mjs and test/slug.test.mjs.",
+  "blocksInRow": 0,
+  "totalBlocks": 0,
+  "progressSinceBlock": false,
+  "userStop": false,
+  "updatedAt": "2026-11-28T22:38:02.187Z",
+  "kind": "build",
+  "cwd": "${FIXTURE}/projects/demo-shop/.claude/worktrees/bh-slug",
+  "dependsOn": [],
+  "fields": [],
+  "report": null,
+  "lastProgressAt": "2026-11-28T22:36:40.398Z",
+  "baseline": {
+    "command": "npm test",
+    "summary": "1 test, 1 pass, 0 fail (sanity)",
+    "at": "2026-11-28T22:35:14.345Z"
+  },
+  "pinned": "99be454",
+  "rejections": 1,
+  "notified": {
+    "handover": false
+  },
+  "usage": {
+    "fiveHour": 19,
+    "week": 60,
+    "at": "2026-11-28T22:36:32.169Z"
+  },
+  "cost": {
+    "usd": 0.47918510000000003,
+    "pups": 0,
+    "running": 0,
+    "models": []
+  },
+  "signedCommit": "99be454"
+}

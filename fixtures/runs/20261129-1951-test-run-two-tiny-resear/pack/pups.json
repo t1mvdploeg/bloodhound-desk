@@ -1,0 +1,50 @@
+{
+  "name": "pups",
+  "sessionId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+  "branch": null,
+  "worktree": null,
+  "status": "approved",
+  "contextPct": 8,
+  "lastStep": "SendMessage",
+  "question": null,
+  "checks": [],
+  "lastFromAlpha": "Approved. Title verified by the alpha: README.md line 1 is \"# demo-shop\"; report and sources file are complete. Pup order verified in the transcript: second start refused, restarted after the first finished.",
+  "blocksInRow": 0,
+  "totalBlocks": 0,
+  "progressSinceBlock": false,
+  "userStop": false,
+  "updatedAt": "2026-11-29T19:58:17.932Z",
+  "kind": "research",
+  "cwd": "${FIXTURE}/projects/demo-shop",
+  "dependsOn": [],
+  "fields": [
+    "readme title"
+  ],
+  "report": "docs/kennel-probe/pups.md",
+  "lastProgressAt": "2026-11-29T19:58:17.932Z",
+  "baseline": null,
+  "pinned": null,
+  "rejections": 0,
+  "model": "sonnet",
+  "verify": null,
+  "evidence": null,
+  "headAtStart": null,
+  "pupsAtStart": 0,
+  "notified": {
+    "handover": false
+  },
+  "cost": {
+    "usd": 0.42882370000000003,
+    "pups": 2,
+    "running": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "usage": {
+    "fiveHour": 10,
+    "week": 1,
+    "at": "2026-11-29T19:57:47.092Z"
+  },
+  "signedCommit": null
+}

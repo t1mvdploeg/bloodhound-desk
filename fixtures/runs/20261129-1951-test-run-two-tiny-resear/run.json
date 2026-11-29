@@ -1,0 +1,22 @@
+{
+  "id": "20261129-1951-test-run-two-tiny-resear",
+  "goal": "Test run: two tiny research packs about the sandbox folder demo-shop (no web). Pack files counts the files in src/, pack tests counts the files in test/.",
+  "createdAt": "2026-11-29T19:51:52.047Z",
+  "mandate": "The alpha decides everything itself. Do not merge. Never push. No report.md needed.",
+  "decisions": [
+    "worktree.bgIsolation is already none: left as is",
+    "No review pups",
+    "Packs run on Sonnet 5.5 (--model sonnet)",
+    "No merge, no push, no report.md",
+    "Intake was done beforehand; the session the user speaks for the user"
+  ],
+  "criteria": [
+    "files: docs/kennel-probe/files.md reports the correct file count of src/ with a source",
+    "tests: docs/kennel-probe/tests.md reports the correct file count of test/ with a source"
+  ],
+  "limits": {
+    "maxPack": 1,
+    "maxPups": 1
+  },
+  "maxHeavy": 2
+}

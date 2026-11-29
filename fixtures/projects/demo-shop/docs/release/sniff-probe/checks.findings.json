@@ -1,0 +1,15 @@
+{
+  "scope": "node --test; node scripts/leak-check.mjs (second not checked: script missing)",
+  "items": [
+    {
+      "id": "C1",
+      "title": "Test suite fails: total() adds instead of multiplies",
+      "where": "node --test",
+      "severity": "high",
+      "evidence": "✖ total multiplies price by quantity — AssertionError: 7 !== 12 (test/total-check.test.mjs:4:59); tests 18, pass 17, fail 1. qa-app/total.mjs: `price + qty`",
+      "scenario": "total(4,3) returns 7 instead of 12, so the order total in qa-app is wrong; shipping would mis-price orders.",
+      "confirmed": true,
+      "confirmNote": "Pup reran node --test: still 18 tests, 17 pass, 1 fail, same 7 !== 12 error."
+    }
+  ]
+}

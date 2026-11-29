@@ -1,0 +1,9 @@
+{
+  "id": "20261130-0900-add-dark-mode-to-the-settings",
+  "goal": "Add dark mode to the settings page of the demo shop",
+  "createdAt": "${NOW-50M}",
+  "mandate": "Decide everything reversible yourself. Merge only after approval. Never push.",
+  "decisions": ["Three packs: theme (build), store (build), tests (check)", "All packs on Sonnet 5.5"],
+  "criteria": ["The settings page has a dark theme that follows the system", "npm test is green on each branch"],
+  "limits": { "maxPack": 3, "maxPups": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "tests",
+  "sessionId": "33333333-aaaa-4bbb-8ccc-000000000003",
+  "branch": null,
+  "worktree": null,
+  "status": "review",
+  "contextPct": 12,
+  "lastStep": "Bash",
+  "question": null,
+  "checks": [],
+  "lastFromAlpha": "Run the whole suite once the store pack is merged.",
+  "updatedAt": "${NOW-2M}",
+  "kind": "check",
+  "cwd": "${FIXTURE}/projects/demo-shop",
+  "dependsOn": [],
+  "fields": [],
+  "report": "docs/release/dark-mode/tests.md",
+  "lastProgressAt": "${NOW-12M}",
+  "rejections": 0,
+  "model": "sonnet",
+  "cost": { "usd": 0.28, "pups": 1, "running": 0, "models": ["claude-sonnet-5-5"] }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "20261129-2105-sniff-test-of-the-whole",
+  "goal": "Sniff test of the whole demo-shop repo before shipping (test run): code angle bugs, user flow order-total on http://127.0.0.1:4791, and the project's own checks. Topic: sniff-probe. Reports in docs/release/sniff-probe/.",
+  "createdAt": "2026-11-29T21:05:31.138Z",
+  "mandate": "The alpha decides everything else itself. Do not merge. Never push. No fix round. Questions that the skill sends to the user go to the session the user.",
+  "decisions": [
+    "Scope: all (the whole repo)",
+    "Code angles: bugs only",
+    "Site: yes, started by the alpha with node qa-app/server.mjs 4791; one flow order-total (price 4, quantity 3, Calculate total, expected total 12)",
+    "Checks: node --test and node scripts/leak-check.mjs",
+    "Oplevercheck: no",
+    "Models: every pack and pup on Sonnet 5.5; review pups: no",
+    "worktree.bgIsolation is already none: left as is",
+    "Topic slug: sniff-probe",
+    "No stop_run at the end: the test leader decides"
+  ],
+  "criteria": [
+    "Every part ran or is named as not checked",
+    "Every finding has a scenario or screenshot and a confirmation",
+    "The overview says ready or not ready with the reason"
+  ],
+  "limits": {},
+  "maxHeavy": 2
+}

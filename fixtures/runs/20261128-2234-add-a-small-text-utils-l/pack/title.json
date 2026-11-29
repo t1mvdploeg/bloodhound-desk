@@ -1,0 +1,48 @@
+{
+  "name": "title",
+  "sessionId": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+  "branch": null,
+  "worktree": null,
+  "status": "approved",
+  "contextPct": 8,
+  "lastStep": "Write",
+  "question": null,
+  "checks": [],
+  "lastFromAlpha": "All criteria met: briefed outputs verified by hand, npm test 15/15 green (baseline 8 + 7 new), tree clean, scope limited to src/title.mjs and test/title.test.mjs.",
+  "blocksInRow": 0,
+  "totalBlocks": 0,
+  "progressSinceBlock": false,
+  "userStop": false,
+  "updatedAt": "2026-11-28T22:38:10.433Z",
+  "kind": "build",
+  "cwd": "${FIXTURE}/projects/demo-shop/.claude/worktrees/bh-title",
+  "dependsOn": [
+    "slug"
+  ],
+  "fields": [],
+  "report": null,
+  "lastProgressAt": "2026-11-28T22:38:09.067Z",
+  "baseline": {
+    "command": "npm test",
+    "summary": "8 tests, 8 pass, 0 fail",
+    "at": "2026-11-28T22:37:22.289Z"
+  },
+  "pinned": "27eb3dd",
+  "rejections": 0,
+  "notified": {
+    "canStart": true,
+    "handover": true
+  },
+  "usage": {
+    "fiveHour": 20,
+    "week": 60,
+    "at": "2026-11-28T22:38:10.395Z"
+  },
+  "cost": {
+    "usd": 0.3092004,
+    "pups": 0,
+    "running": 0,
+    "models": []
+  },
+  "signedCommit": "27eb3dd"
+}

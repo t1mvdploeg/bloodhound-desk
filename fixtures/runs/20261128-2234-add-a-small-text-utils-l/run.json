@@ -1,0 +1,23 @@
+{
+  "id": "20261128-2234-add-a-small-text-utils-l",
+  "goal": "Add a small text utils library (slug, title, anchor) to this Node repo",
+  "createdAt": "2026-11-28T22:34:30.923Z",
+  "mandate": "Alpha decides everything reversible and small product choices. Merging approved branches into master of this sandbox is allowed. Never push (no remote).",
+  "decisions": [
+    "worktree.bgIsolation set to none for this run, restore at stop",
+    "A dependent pack may start by itself once its dependency is approved",
+    "No review pups at sign-off; alpha reviews briefly itself",
+    "User is away: keep report.md in the run folder",
+    "Names, goal and messages stay neutral and in English"
+  ],
+  "criteria": [
+    "src/slug.mjs exports slug(text): lowercase, ASCII letters and digits, words joined by '-', accents stripped, empty input gives ''; tests in test/slug.test.mjs",
+    "src/title.mjs exports title(text) (Title Case, small words like a/of/the lowercase unless first) and anchor(text) = '#' + slug(text); tests in test/title.test.mjs",
+    "npm test (node --test, no dependencies) is green on each branch and on master after merge",
+    "Each pack records its baseline before its first edit"
+  ],
+  "limits": {
+    "silentMin": 4,
+    "maxRejections": 2
+  }
+}

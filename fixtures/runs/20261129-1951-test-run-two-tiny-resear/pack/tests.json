@@ -1,0 +1,48 @@
+{
+  "name": "tests",
+  "sessionId": "66666666-6666-4666-8666-666666666666",
+  "branch": null,
+  "worktree": null,
+  "status": "approved",
+  "contextPct": 7,
+  "lastStep": "SendMessage",
+  "question": null,
+  "checks": [],
+  "lastFromAlpha": "Approved. Count verified by the alpha: test/ has 4 files (average.test.mjs, sanity.test.mjs, slug.test.mjs, title.test.mjs); report and sources file are complete. Small note: the report is written in Dutch, not English; accepted for this test run.",
+  "blocksInRow": 0,
+  "totalBlocks": 0,
+  "progressSinceBlock": false,
+  "userStop": false,
+  "updatedAt": "2026-11-29T19:58:10.352Z",
+  "kind": "research",
+  "cwd": "${FIXTURE}/projects/demo-shop",
+  "dependsOn": [],
+  "fields": [
+    "test count"
+  ],
+  "report": "docs/kennel-probe/tests.md",
+  "lastProgressAt": "2026-11-29T19:54:44.941Z",
+  "baseline": null,
+  "pinned": null,
+  "rejections": 0,
+  "model": "sonnet",
+  "verify": null,
+  "evidence": null,
+  "headAtStart": null,
+  "pupsAtStart": 0,
+  "notified": {
+    "handover": false
+  },
+  "signedCommit": null,
+  "usage": {
+    "fiveHour": 9,
+    "week": 1,
+    "at": "2026-11-29T19:55:10.321Z"
+  },
+  "cost": {
+    "usd": 0.18907110000000002,
+    "pups": 0,
+    "running": 0,
+    "models": []
+  }
+}

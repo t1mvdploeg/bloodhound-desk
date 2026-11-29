@@ -1,0 +1,8 @@
+{
+  "contextPct": 34,
+  "usage": { "fiveHour": 41, "week": 12, "resetsAt": "${NOW+120M}" },
+  "paused": null,
+  "sessionName": "99999999-9999-4999-8999-999999999999",
+  "heartbeat": "${NOW}",
+  "notified": { "noNew": false, "handover": false }
+}

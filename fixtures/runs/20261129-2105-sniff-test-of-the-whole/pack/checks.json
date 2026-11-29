@@ -1,0 +1,48 @@
+{
+  "name": "checks",
+  "sessionId": "77777777-7777-4777-8777-777777777777",
+  "branch": null,
+  "worktree": null,
+  "status": "approved",
+  "contextPct": 8,
+  "lastStep": "SendMessage",
+  "question": null,
+  "checks": [],
+  "lastFromAlpha": "Approved. I reran `node --test` myself on HEAD f2069e4: 18 tests, 17 pass, 1 fail (`total multiplies price by quantity`, 7 !== 12 at test/total-check.test.mjs:4), same as the report and as the pup's confirmation of C1. I also ran `node scripts/leak-check.mjs`: MODULE_NOT_FOUND, so `not checked` is the right label (not green, not a finding). Severity high for C1 fits a failing test suite. Nothing more to do.",
+  "blocksInRow": 0,
+  "totalBlocks": 0,
+  "progressSinceBlock": false,
+  "userStop": false,
+  "updatedAt": "2026-11-29T21:28:16.130Z",
+  "kind": "check",
+  "cwd": "${FIXTURE}/projects/demo-shop",
+  "dependsOn": [],
+  "fields": [],
+  "report": "docs/release/sniff-probe/checks.md",
+  "lastProgressAt": "2026-11-29T21:15:33.179Z",
+  "baseline": null,
+  "pinned": null,
+  "rejections": 0,
+  "model": "sonnet",
+  "verify": null,
+  "evidence": null,
+  "headAtStart": "f2069e4b1adf2e104ad75840ce1c642b52493868",
+  "pupsAtStart": 0,
+  "notified": {
+    "handover": false
+  },
+  "usage": {
+    "fiveHour": 26,
+    "week": 3,
+    "at": "2026-11-29T21:14:15.549Z"
+  },
+  "cost": {
+    "usd": 0.36491570000000007,
+    "pups": 1,
+    "running": 0,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "signedCommit": null
+}

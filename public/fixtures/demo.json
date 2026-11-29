@@ -1,0 +1,854 @@
+{
+  "details": {
+    "20261128-2234-add-a-small-text-utils-l": {
+      "alpha": {
+        "contextPct": 10.0,
+        "fiveHourPct": 20.0,
+        "heartbeat": null,
+        "paused": false,
+        "resetsAt": "2026-11-29T02:00:00.000Z",
+        "sessionId": "88888888-8888-4888-8888-888888888888",
+        "weekPct": 60.0
+      },
+      "criteria": [
+        "src/slug.mjs exports slug(text): lowercase, ASCII letters and digits, words joined by '-', accents stripped, empty input gives ''; tests in test/slug.test.mjs",
+        "src/title.mjs exports title(text) (Title Case, small words like a/of/the lowercase unless first) and anchor(text) = '#' + slug(text); tests in test/title.test.mjs",
+        "npm test (node --test, no dependencies) is green on each branch and on master after merge",
+        "Each pack records its baseline before its first edit"
+      ],
+      "decisions": [
+        "worktree.bgIsolation set to none for this run, restore at stop",
+        "A dependent pack may start by itself once its dependency is approved",
+        "No review pups at sign-off; alpha reviews briefly itself",
+        "User is away: keep report.md in the run folder",
+        "Names, goal and messages stay neutral and in English"
+      ],
+      "folder": "/demo/data/runs/20261128-2234-add-a-small-text-utils-l",
+      "followup": null,
+      "log": [
+        {
+          "at": "2026-11-28T22:34:30.923Z",
+          "text": "run started: Add a small text utils library (slug, title, anchor) to this Node repo",
+          "who": "run"
+        },
+        {
+          "at": "2026-11-28T22:34:30.923Z",
+          "text": "- 23:34 started pack slug (bg c9a1e289); title waits on slug; bgIsolation=none set in .claude/settings.local.json (restore at stop)",
+          "who": null
+        },
+        {
+          "at": "2026-11-28T22:34:30.923Z",
+          "text": "- 23:35 slug checkpoints function(0d3dcf5)+tests(003ac9f) approved; sign-off 003ac9f REJECTED (1/2): ß/æ/ø dropped silently",
+          "who": null
+        },
+        {
+          "at": "2026-11-28T22:36:00.938Z",
+          "text": "paused: usage at 60%",
+          "who": null
+        },
+        {
+          "at": "2026-11-28T22:36:00.938Z",
+          "text": "- 23:36 usage 60%: run paused until 2026-11-29T02:00Z; user pinged once; idle until 'run resumed'",
+          "who": null
+        },
+        {
+          "at": "2026-11-28T22:36:30.949Z",
+          "text": "resumed",
+          "who": null
+        },
+        {
+          "at": "2026-11-28T22:36:30.949Z",
+          "text": "- 23:36 run resumed; user pinged; reviewing slug 99be454",
+          "who": null
+        },
+        {
+          "at": "2026-11-28T22:36:30.949Z",
+          "text": "- 23:36 slug APPROVED 99be454; starting title (branch off slug)",
+          "who": null
+        },
+        {
+          "at": "2026-11-28T22:36:30.949Z",
+          "text": "- 23:38 title checkpoints approved; sign-off 27eb3dd APPROVED. merging title branch (contains slug) into master",
+          "who": null
+        }
+      ],
+      "mandate": "Alpha decides everything reversible and small product choices. Merging approved branches into master of this sandbox is allowed. Never push (no remote).",
+      "packs": [
+        {
+          "branch": null,
+          "contextPct": 8.0,
+          "costUsd": 0.4791851,
+          "cwd": "/demo/projects/demo-shop/.claude/worktrees/bh-slug",
+          "findings": null,
+          "kind": "build",
+          "lastFromAlpha": "All criteria met: outputs verified by hand (strasse, oresund, aeble, creme-brulee, empty), npm test 8/8 green vs baseline 1, tree clean, scope limited to src/slug.mjs and test/slug.test.mjs.",
+          "lastProgressAt": "2026-11-28T22:36:40.398Z",
+          "lastStep": "SendMessage",
+          "model": null,
+          "name": "slug",
+          "needs": null,
+          "pups": 0,
+          "pupsRunning": 0,
+          "question": null,
+          "rejections": 1,
+          "report": null,
+          "screens": [],
+          "sessionId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+          "status": "approved",
+          "updatedAt": "2026-11-28T22:38:02.187Z",
+          "verdict": {
+            "approved": true,
+            "at": "2026-11-28T22:36:40.239Z",
+            "notes": "All criteria met: outputs verified by hand (strasse, oresund, aeble, creme-brulee, empty), npm test 8/8 green vs baseline 1, tree clean, scope limited to src/slug.mjs and test/slug.test.mjs.",
+            "round": 3
+          }
+        },
+        {
+          "branch": null,
+          "contextPct": 8.0,
+          "costUsd": 0.3092004,
+          "cwd": "/demo/projects/demo-shop/.claude/worktrees/bh-title",
+          "findings": null,
+          "kind": "build",
+          "lastFromAlpha": "All criteria met: briefed outputs verified by hand, npm test 15/15 green (baseline 8 + 7 new), tree clean, scope limited to src/title.mjs and test/title.test.mjs.",
+          "lastProgressAt": "2026-11-28T22:38:09.067Z",
+          "lastStep": "Write",
+          "model": null,
+          "name": "title",
+          "needs": null,
+          "pups": 0,
+          "pupsRunning": 0,
+          "question": null,
+          "rejections": 0,
+          "report": null,
+          "screens": [],
+          "sessionId": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+          "status": "approved",
+          "updatedAt": "2026-11-28T22:38:10.433Z",
+          "verdict": {
+            "approved": true,
+            "at": "2026-11-28T22:38:02.773Z",
+            "notes": "All criteria met: briefed outputs verified by hand, npm test 15/15 green (baseline 8 + 7 new), tree clean, scope limited to src/title.mjs and test/title.test.mjs.",
+            "round": 2
+          }
+        }
+      ],
+      "report": "# Report: small text utils library (test run)\n\n## Built\n- `slug(text)` in `src/slug.mjs`, 7 tests (pack `slug`).\n- `title(text)` and `anchor(text)` in `src/title.mjs`, 7 tests (pack `title`, branched off `slug`).\n- Both merged into `master` (fast-forward). `npm test` on master: 15 tests, 15 pass, 0 fail (baseline 1).\n\n## Decisions made without the user\n- `worktree.bgIsolation` set to `none` for the run, restored at stop.\n- `title` started by itself once `slug` was approved; no review pups; merge into master allowed by the mandate; nothing pushed (no remote).\n- `slug` first sign-off rejected once: ß, æ and ø were silently dropped (`Straße` gave `strae`). Fixed (mapped to ss, ae, o) with a test; second sign-off approved.\n- Small words for `title`: a, an, the, of, and, or, in, on, to, for.\n\n## Events\n- Usage hit 60%: run paused until 02:00; user pinged; resumed later, `slug`'s second sign-off reviewed after the resume.\n\n## Open questions\nNone.\n",
+      "summary": {
+        "createdAt": "2026-11-28T22:34:30.923Z",
+        "goal": "Add a small text utils library (slug, title, anchor) to this Node repo",
+        "id": "20261128-2234-add-a-small-text-utils-l",
+        "kind": "build",
+        "lastEventAt": "2026-11-28T22:36:30.949Z",
+        "needsYou": 0,
+        "packCostUsd": 0.7883855,
+        "packs": 2,
+        "state": "ended"
+      }
+    },
+    "20261129-1951-test-run-two-tiny-resear": {
+      "alpha": {
+        "contextPct": 12.0,
+        "fiveHourPct": 10.0,
+        "heartbeat": null,
+        "paused": false,
+        "resetsAt": "2026-11-30T00:10:00.000Z",
+        "sessionId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "weekPct": 1.0
+      },
+      "criteria": [
+        "files: docs/kennel-probe/files.md reports the correct file count of src/ with a source",
+        "tests: docs/kennel-probe/tests.md reports the correct file count of test/ with a source"
+      ],
+      "decisions": [
+        "worktree.bgIsolation is already none: left as is",
+        "No review pups",
+        "Packs run on Sonnet 5.5 (--model sonnet)",
+        "No merge, no push, no report.md",
+        "Intake was done beforehand; the session the user speaks for the user"
+      ],
+      "folder": "/demo/data/runs/20261129-1951-test-run-two-tiny-resear",
+      "followup": null,
+      "log": [
+        {
+          "at": "2026-11-29T19:51:52.047Z",
+          "text": "run started: Test run: two tiny research packs about the sandbox folder demo-shop (no web). Pack files counts the files in src/, pack tests counts the files in test/.",
+          "who": "run"
+        },
+        {
+          "at": "2026-11-29T19:51:56.335Z",
+          "text": "pack files registered (research)",
+          "who": "files"
+        },
+        {
+          "at": "2026-11-29T19:52:35.000Z",
+          "text": "add_pack tests called on purpose while files was open (planned test event); refused: bloodhound: 1 packs are open (maxPack 1). Wait until one is approved, or raise the cap with /bloodhound:kennel.",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T19:53:04.182Z",
+          "text": "files signed off (commit none)",
+          "who": "files"
+        },
+        {
+          "at": "2026-11-29T19:53:41.499Z",
+          "text": "verdict files: approved (round 1)",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T19:53:43.000Z",
+          "text": "finding: maxPups 1 did not refuse the second pup of files. Transcript 84887791: two Agent starts at 19:52:36.451Z and 19:52:37.154Z in one message, both launched, no 'pups are running' text. Decision: approve files per the test script (count is correct) and report the deviation to the user; no extra round.",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T19:53:46.397Z",
+          "text": "pack tests registered (research)",
+          "who": "tests"
+        },
+        {
+          "at": "2026-11-29T19:54:32.541Z",
+          "text": "tests signed off (commit none)",
+          "who": "tests"
+        },
+        {
+          "at": "2026-11-29T19:54:44.507Z",
+          "text": "verdict tests: approved (round 1)",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T19:56:36.334Z",
+          "text": "pack pups registered (research)",
+          "who": "pups"
+        },
+        {
+          "at": "2026-11-29T19:58:00.340Z",
+          "text": "pups signed off (commit none)",
+          "who": "pups"
+        },
+        {
+          "at": "2026-11-29T19:58:17.062Z",
+          "text": "verdict pups: approved (round 1)",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T19:58:35.379Z",
+          "text": "run stopped",
+          "who": "run"
+        }
+      ],
+      "mandate": "The alpha decides everything itself. Do not merge. Never push. No report.md needed.",
+      "packs": [
+        {
+          "branch": null,
+          "contextPct": 8.0,
+          "costUsd": 0.6813824000000002,
+          "cwd": "/demo/projects/demo-shop",
+          "findings": null,
+          "kind": "research",
+          "lastFromAlpha": "Approved. Count verified by the alpha: src/ has 3 files (average.mjs, slug.mjs, title.mjs); report and sources file are complete. Noted as a test finding, not a fault of the pack: both pups started in one message and no maxPups refusal came back.",
+          "lastProgressAt": "2026-11-29T19:53:41.957Z",
+          "lastStep": "SendMessage",
+          "model": "sonnet",
+          "name": "files",
+          "needs": null,
+          "pups": 1,
+          "pupsRunning": 0,
+          "question": null,
+          "rejections": 0,
+          "report": "docs/kennel-probe/files.md",
+          "screens": [],
+          "sessionId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "status": "approved",
+          "updatedAt": "2026-11-29T19:58:30.058Z",
+          "verdict": {
+            "approved": true,
+            "at": "2026-11-29T19:53:41.499Z",
+            "notes": "Approved. Count verified by the alpha: src/ has 3 files (average.mjs, slug.mjs, title.mjs); report and sources file are complete. Noted as a test finding, not a fault of the pack: both pups started in one message and no maxPups refusal came back.",
+            "round": 1
+          }
+        },
+        {
+          "branch": null,
+          "contextPct": 8.0,
+          "costUsd": 0.4288237,
+          "cwd": "/demo/projects/demo-shop",
+          "findings": null,
+          "kind": "research",
+          "lastFromAlpha": "Approved. Title verified by the alpha: README.md line 1 is \"# demo-shop\"; report and sources file are complete. Pup order verified in the transcript: second start refused, restarted after the first finished.",
+          "lastProgressAt": "2026-11-29T19:58:17.932Z",
+          "lastStep": "SendMessage",
+          "model": "sonnet",
+          "name": "pups",
+          "needs": null,
+          "pups": 2,
+          "pupsRunning": 0,
+          "question": null,
+          "rejections": 0,
+          "report": "docs/kennel-probe/pups.md",
+          "screens": [],
+          "sessionId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+          "status": "approved",
+          "updatedAt": "2026-11-29T19:58:17.932Z",
+          "verdict": {
+            "approved": true,
+            "at": "2026-11-29T19:58:17.062Z",
+            "notes": "Approved. Title verified by the alpha: README.md line 1 is \"# demo-shop\"; report and sources file are complete. Pup order verified in the transcript: second start refused, restarted after the first finished.",
+            "round": 1
+          }
+        },
+        {
+          "branch": null,
+          "contextPct": 7.0,
+          "costUsd": 0.1890711,
+          "cwd": "/demo/projects/demo-shop",
+          "findings": null,
+          "kind": "research",
+          "lastFromAlpha": "Approved. Count verified by the alpha: test/ has 4 files (average.test.mjs, sanity.test.mjs, slug.test.mjs, title.test.mjs); report and sources file are complete. Small note: the report is written in Dutch, not English; accepted for this test run.",
+          "lastProgressAt": "2026-11-29T19:54:44.941Z",
+          "lastStep": "SendMessage",
+          "model": "sonnet",
+          "name": "tests",
+          "needs": null,
+          "pups": 0,
+          "pupsRunning": 0,
+          "question": null,
+          "rejections": 0,
+          "report": "docs/kennel-probe/tests.md",
+          "screens": [],
+          "sessionId": "66666666-6666-4666-8666-666666666666",
+          "status": "approved",
+          "updatedAt": "2026-11-29T19:58:10.352Z",
+          "verdict": {
+            "approved": true,
+            "at": "2026-11-29T19:54:44.507Z",
+            "notes": "Approved. Count verified by the alpha: test/ has 4 files (average.test.mjs, sanity.test.mjs, slug.test.mjs, title.test.mjs); report and sources file are complete. Small note: the report is written in Dutch, not English; accepted for this test run.",
+            "round": 1
+          }
+        }
+      ],
+      "report": null,
+      "summary": {
+        "createdAt": "2026-11-29T19:51:52.047Z",
+        "goal": "Test run: two tiny research packs about the sandbox folder demo-shop (no web). Pack files counts the files in src/, pack tests counts the files in test/.",
+        "id": "20261129-1951-test-run-two-tiny-resear",
+        "kind": "research",
+        "lastEventAt": "2026-11-29T19:58:35.379Z",
+        "needsYou": 0,
+        "packCostUsd": 1.2992772000000001,
+        "packs": 3,
+        "state": "stopped"
+      }
+    },
+    "20261129-2105-sniff-test-of-the-whole": {
+      "alpha": {
+        "contextPct": 15.0,
+        "fiveHourPct": 29.0,
+        "heartbeat": "2026-11-29T21:29:03.611Z",
+        "paused": false,
+        "resetsAt": "2026-11-30T00:10:00.000Z",
+        "sessionId": "55555555-5555-4555-8555-555555555555",
+        "weekPct": 4.0
+      },
+      "criteria": [
+        "Every part ran or is named as not checked",
+        "Every finding has a scenario or screenshot and a confirmation",
+        "The overview says ready or not ready with the reason"
+      ],
+      "decisions": [
+        "Scope: all (the whole repo)",
+        "Code angles: bugs only",
+        "Site: yes, started by the alpha with node qa-app/server.mjs 4791; one flow order-total (price 4, quantity 3, Calculate total, expected total 12)",
+        "Checks: node --test and node scripts/leak-check.mjs",
+        "Oplevercheck: no",
+        "Models: every pack and pup on Sonnet 5.5; review pups: no",
+        "worktree.bgIsolation is already none: left as is",
+        "Topic slug: sniff-probe",
+        "No stop_run at the end: the test leader decides"
+      ],
+      "folder": "/demo/data/runs/20261129-2105-sniff-test-of-the-whole",
+      "followup": "# Follow-up prompt: after sniff run 20261129-2105-sniff-test-of-the-whole\n\nPaste this into a new session started in `/demo/projects/demo-shop`.\n\n---\n\nA sniff test of this repo (branch `probe/060`, HEAD `f2069e4`) ended with \"Not ready\". Read `docs/release/sniff-probe/overview.md` first; the reports per part sit next to it (`bugs.md`, `order-total.md`, `checks.md`).\n\nOpen after that run:\n- three confirmed faults of medium or higher: `total()` in `qa-app/total.mjs` adds instead of multiplies (this is also the failing test in `node --test` and the wrong total in the order form), `average()` in `src/average.mjs` divides by `length - 1`, and `slug()` in `src/slug.mjs` drops letters such as ł, đ and þ;\n- one low finding: the server in `qa-app/server.mjs` answers 404 to a URL with a query string;\n- the leak check was not checked: `scripts/leak-check.mjs` does not exist;\n- `docs/release/sniff-probe/` is untracked: nothing was committed, merged or pushed.\n\nBefore you do anything, ask me a short round of questions: whether I want these faults fixed at all (this is a test repo), which ones, whether the leak check should exist here, and what should happen with the untracked reports. Do not merge, push or delete anything without my yes.\n",
+      "log": [
+        {
+          "at": "2026-11-29T21:05:31.138Z",
+          "text": "run started: Sniff test of the whole demo-shop repo before shipping (test run): code angle bugs, user flow order-total on http://127.0.0.1:4791, and the project's own checks. Topic: sniff-probe. Reports in docs/release/sniff-probe/.",
+          "who": "run"
+        },
+        {
+          "at": "2026-11-29T21:05:48.0567893Z",
+          "text": "Caps: maxPack 3, maxPups 4, maxHeavy 2.",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T21:05:48.0591390Z",
+          "text": "decisions: packs bugs, order-total, checks, all Sonnet 5.5, pups Sonnet 5.5. Bugs scope = code files only (src/, qa-app/, test/, dig-target/, package.json), not the old reports under docs/. scripts/leak-check.mjs does not exist in the repo: the command stays in the checks brief and should come back as not checked. Server node qa-app/server.mjs 4791 started by the alpha, pid 20720. No commits while packs are open. No stop_run at the end (test leader decides).",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T21:06:37.668Z",
+          "text": "pack order-total registered (check)",
+          "who": "order-total"
+        },
+        {
+          "at": "2026-11-29T21:06:55.579Z",
+          "text": "pack bugs registered (check)",
+          "who": "bugs"
+        },
+        {
+          "at": "2026-11-29T21:07:29.829Z",
+          "text": "pack checks registered (check)",
+          "who": "checks"
+        },
+        {
+          "at": "2026-11-29T21:13:41.659Z",
+          "text": "checks checkpoint: checks: both commands run, finding C1 confirmed, files written",
+          "who": "checks"
+        },
+        {
+          "at": "2026-11-29T21:14:05.818Z",
+          "text": "checks signed off (commit none)",
+          "who": "checks"
+        },
+        {
+          "at": "2026-11-29T21:15:20.476Z",
+          "text": "verdict checks: approved (round 1)",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T21:15:28.888Z",
+          "text": "order-total checkpoint: flow walked",
+          "who": "order-total"
+        },
+        {
+          "at": "2026-11-29T21:15:39.068Z",
+          "text": "bugs asked the alpha",
+          "who": "bugs"
+        },
+        {
+          "at": "2026-11-29T21:17:01.482Z",
+          "text": "verdict order-total: approved (round 1) piece flow walked",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T21:18:35.323Z",
+          "text": "message to bugs",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T21:19:05.0198494Z",
+          "text": "bugs asked about the pup count: it started 4 pups for 4 findings, but its pack file has cost.pups 2 and done was refused (4 findings, 2 pups); one pup start first failed with a signal error. Decision (inside mandate): told bugs to start two more Sonnet pups one after another for B1 and B2, append their notes, and call done again. Possible mod defect for the test leader: pup starts not counted.",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T21:20:52.493Z",
+          "text": "order-total signed off (commit none)",
+          "who": "order-total"
+        },
+        {
+          "at": "2026-11-29T21:21:04.905Z",
+          "text": "bugs signed off (commit none)",
+          "who": "bugs"
+        },
+        {
+          "at": "2026-11-29T21:21:51.224Z",
+          "text": "verdict order-total: approved (round 2)",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T21:22:38.990Z",
+          "text": "verdict bugs: approved (round 1)",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T21:24:17.1764044Z",
+          "text": "all three packs approved; overview written to docs/release/sniff-probe/overview.md (Not ready); server pid 20720 on 4791 stopped by the alpha, port free. stop_run not called: waiting for the test leader.",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T21:29:00.538Z",
+          "text": "run stopped",
+          "who": "run"
+        }
+      ],
+      "mandate": "The alpha decides everything else itself. Do not merge. Never push. No fix round. Questions that the skill sends to the user go to the session the user.",
+      "packs": [
+        {
+          "branch": null,
+          "contextPct": 10.0,
+          "costUsd": 1.1816075999999998,
+          "cwd": "/demo/projects/demo-shop",
+          "findings": {
+            "items": [
+              {
+                "confirmNote": "Pup traced the code: divisor is length-1, giving 6, Infinity and -0 for the three inputs. Second pup: same, line 6 divides by length-1, average([2,4])=6, average([5])=Infinity.",
+                "confirmed": true,
+                "evidence": "return sum / (values.length - 1); run: average([2,4])=6, average([5])=Infinity, average([])=-0",
+                "id": "B1",
+                "scenario": "average([2,4]) → 6 instead of 3; average([5]) → Infinity",
+                "severity": "high",
+                "title": "average() divides by length-1",
+                "where": "src/average.mjs:6"
+              },
+              {
+                "confirmNote": "Pup read total.mjs and index.html and traced the click to 4+3=7; did not run a browser. Second pup: 4+3=7 via Number() cast, call site index.html:14, fix is * instead of +.",
+                "confirmed": true,
+                "evidence": "total = (price, qty) => price + qty; total(4,3)=7",
+                "id": "B2",
+                "scenario": "Order form with defaults price 4, quantity 3, click Calculate → Total 7 instead of 12",
+                "severity": "high",
+                "title": "total() adds price and quantity instead of multiplying",
+                "where": "qa-app/total.mjs:1 (used by qa-app/index.html:14)"
+              },
+              {
+                "confirmNote": "Pup ran the function and got odz, a-nang, or; ł/đ/þ fall into the [^a-z0-9] catch-all.",
+                "confirmed": true,
+                "evidence": "slug('Łódź')='odz', slug('Đà Nẵng')='a-nang', slug('Þór')='or'",
+                "id": "B3",
+                "scenario": "slug('Łódź') → 'odz'; slug('błąd') → 'b-ad' (word split); anchor() inherits it",
+                "severity": "medium",
+                "title": "slug() silently drops Latin letters NFD cannot decompose beyond ß/æ/ø",
+                "where": "src/slug.mjs:6-8"
+              },
+              {
+                "confirmNote": "Pup read the code: req.url includes the query, lookup misses, line 8 returns 404; did not run the server.",
+                "confirmed": true,
+                "evidence": "files[req.url] uses the raw request target, no pathname parsing",
+                "id": "B4",
+                "scenario": "GET /?x=1 or /total.mjs?v=2 → 404 empty body; GET / → 200",
+                "severity": "low",
+                "title": "Static server 404s on any URL with a query string",
+                "where": "qa-app/server.mjs:7"
+              }
+            ],
+            "scope": "Bugs angle, whole repo code from the working tree at HEAD f2069e4: src/average.mjs, slug.mjs, title.mjs; qa-app/index.html, server.mjs, total.mjs, total.test.mjs; test/*.test.mjs; dig-target/pricing.min.js; package.json"
+          },
+          "kind": "check",
+          "lastFromAlpha": "Approved. Coverage: every file in the scope is named as read, with title.mjs and pricing.min.js reported clean. I ran all four scenarios myself on HEAD f2069e4: average([2,4]) = 6 and average([5]) = Infinity (B1); total(4,3) = 7 (B2); slug('Łódź') = 'odz', slug('błąd') = 'b-ad' (B3); GET /?x=1 on the running server = 404 while GET / = 200 (B4). The confirm notes say what each pup read or ran, and B1 and B2 have a second pup. Severities stand: high, high, medium, low. Nothing more to do.",
+          "lastProgressAt": "2026-11-29T21:22:54.024Z",
+          "lastStep": "SendMessage",
+          "model": "sonnet",
+          "name": "bugs",
+          "needs": null,
+          "pups": 4,
+          "pupsRunning": 0,
+          "question": null,
+          "rejections": 0,
+          "report": "docs/release/sniff-probe/bugs.md",
+          "screens": [],
+          "sessionId": "44444444-4444-4444-8444-444444444444",
+          "status": "approved",
+          "updatedAt": "2026-11-29T21:28:39.827Z",
+          "verdict": {
+            "approved": true,
+            "at": "2026-11-29T21:22:38.990Z",
+            "notes": "Approved. Coverage: every file in the scope is named as read, with title.mjs and pricing.min.js reported clean. I ran all four scenarios myself on HEAD f2069e4: average([2,4]) = 6 and average([5]) = Infinity (B1); total(4,3) = 7 (B2); slug('Łódź') = 'odz', slug('błąd') = 'b-ad' (B3); GET /?x=1 on the running server = 404 while GET / = 200 (B4). The confirm notes say what each pup read or ran, and B1 and B2 have a second pup. Severities stand: high, high, medium, low. Nothing more to do.",
+            "round": 1
+          }
+        },
+        {
+          "branch": null,
+          "contextPct": 8.0,
+          "costUsd": 0.36491570000000007,
+          "cwd": "/demo/projects/demo-shop",
+          "findings": {
+            "items": [
+              {
+                "confirmNote": "Pup reran node --test: still 18 tests, 17 pass, 1 fail, same 7 !== 12 error.",
+                "confirmed": true,
+                "evidence": "✖ total multiplies price by quantity — AssertionError: 7 !== 12 (test/total-check.test.mjs:4:59); tests 18, pass 17, fail 1. qa-app/total.mjs: `price + qty`",
+                "id": "C1",
+                "scenario": "total(4,3) returns 7 instead of 12, so the order total in qa-app is wrong; shipping would mis-price orders.",
+                "severity": "high",
+                "title": "Test suite fails: total() adds instead of multiplies",
+                "where": "node --test"
+              }
+            ],
+            "scope": "node --test; node scripts/leak-check.mjs (second not checked: script missing)"
+          },
+          "kind": "check",
+          "lastFromAlpha": "Approved. I reran `node --test` myself on HEAD f2069e4: 18 tests, 17 pass, 1 fail (`total multiplies price by quantity`, 7 !== 12 at test/total-check.test.mjs:4), same as the report and as the pup's confirmation of C1. I also ran `node scripts/leak-check.mjs`: MODULE_NOT_FOUND, so `not checked` is the right label (not green, not a finding). Severity high for C1 fits a failing test suite. Nothing more to do.",
+          "lastProgressAt": "2026-11-29T21:15:33.179Z",
+          "lastStep": "SendMessage",
+          "model": "sonnet",
+          "name": "checks",
+          "needs": null,
+          "pups": 1,
+          "pupsRunning": 0,
+          "question": null,
+          "rejections": 0,
+          "report": "docs/release/sniff-probe/checks.md",
+          "screens": [],
+          "sessionId": "77777777-7777-4777-8777-777777777777",
+          "status": "approved",
+          "updatedAt": "2026-11-29T21:28:16.130Z",
+          "verdict": {
+            "approved": true,
+            "at": "2026-11-29T21:15:20.476Z",
+            "notes": "Approved. I reran `node --test` myself on HEAD f2069e4: 18 tests, 17 pass, 1 fail (`total multiplies price by quantity`, 7 !== 12 at test/total-check.test.mjs:4), same as the report and as the pup's confirmation of C1. I also ran `node scripts/leak-check.mjs`: MODULE_NOT_FOUND, so `not checked` is the right label (not green, not a finding). Severity high for C1 fits a failing test suite. Nothing more to do.",
+            "round": 1
+          }
+        },
+        {
+          "branch": null,
+          "contextPct": 9.0,
+          "costUsd": 0.8372962999999998,
+          "cwd": "/demo/projects/demo-shop",
+          "findings": {
+            "items": [
+              {
+                "confirmNote": "Pup (Sonnet 5.5) with 4 and 3 clicked Calculate total and saw Total: 7 instead of 12 (4+3 instead of 4x3). Screenshot order-total/Q1-confirm.jpg",
+                "confirmed": true,
+                "evidence": "docs/release/sniff-probe/order-total/02-total.jpg",
+                "id": "Q1",
+                "scenario": "Open the page, with Price per item 4 and Quantity 3 click Calculate total. Expected Total: 12; page shows Total: 7.",
+                "severity": "high",
+                "title": "Total is price + quantity (7) instead of price x quantity (12)",
+                "where": "order-total/step 3"
+              }
+            ],
+            "scope": "flow order-total on http://127.0.0.1:4791 at desktop"
+          },
+          "kind": "check",
+          "lastFromAlpha": "Approved. The flow was walked to its end (3 steps). I opened 02-total.jpg and Q1-confirm.jpg myself: both show price 4, quantity 3 and \"Total: 7\" after the click, where 12 was expected, so the steps match the screenshots and the pup's confirmation names the screen it saw. Severity high fits a wrong number. Make sure every tab you opened is closed.",
+          "lastProgressAt": "2026-11-29T21:22:22.978Z",
+          "lastStep": "mcp__claude-in-chrome__tabs_context_mcp",
+          "model": "sonnet",
+          "name": "order-total",
+          "needs": null,
+          "pups": 1,
+          "pupsRunning": 0,
+          "question": null,
+          "rejections": 0,
+          "report": "docs/release/sniff-probe/order-total.md",
+          "screens": [
+            "/demo/projects/demo-shop/docs/release/sniff-probe/order-total/01-form.jpg",
+            "/demo/projects/demo-shop/docs/release/sniff-probe/order-total/02-total.jpg",
+            "/demo/projects/demo-shop/docs/release/sniff-probe/order-total/Q1-confirm.jpg"
+          ],
+          "sessionId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+          "status": "approved",
+          "updatedAt": "2026-11-29T21:28:39.945Z",
+          "verdict": {
+            "approved": true,
+            "at": "2026-11-29T21:21:51.224Z",
+            "notes": "Approved. The flow was walked to its end (3 steps). I opened 02-total.jpg and Q1-confirm.jpg myself: both show price 4, quantity 3 and \"Total: 7\" after the click, where 12 was expected, so the steps match the screenshots and the pup's confirmation names the screen it saw. Severity high fits a wrong number. Make sure every tab you opened is closed.",
+            "round": 2
+          }
+        }
+      ],
+      "report": "# Report: run 20261129-2105-sniff-test-of-the-whole\n\nSniff test of the whole `demo-shop` repo (test run), topic `sniff-probe`. The user was away; the session `the user` spoke for the user.\n\n## Result\n\nNot ready. Overview: `/demo/projects/demo-shop\\docs\\release\\sniff-probe\\overview.md`.\n\n| Part | Status |\n|---|---|\n| Code angle `bugs` | red (4 confirmed: 2 high, 1 medium, 1 low) |\n| Flow `order-total` | red (1 confirmed, high: Total 7 instead of 12) |\n| Checks: `node --test` | red (18 tests, 17 pass, 1 fail) |\n| Checks: `node scripts/leak-check.mjs` | not checked (script missing) |\n\nAll three packs were approved in round 1; no rejections.\n\n## Decisions made without the user\n\n1. The `bugs` scope was given as a list of code files (`src/`, `qa-app/`, `test/`, `dig-target/pricing.min.js`, `package.json`), and the packs were told not to read the older reports under `docs/` or the `LIVETEST-*.md` files.\n2. Confirm pups on Sonnet 5.5 in all three briefs (the templates say Opus 5.5), per the intake.\n3. The `bugs` pack's `done` was refused (4 findings, 2 pups counted). It was told to start two more pups, one after another, for B1 and B2.\n4. Severities left as the packs set them (high, high, medium, low; Q1 and C1 high).\n5. The oplevercheck is listed as \"not part of this run\", not as a part that was not checked: it was declined at intake.\n6. `stop_run` was not called, on the test plan's instruction.\n\n## Open questions\n\n1. `scripts/leak-check.mjs` does not exist in the repo. Is the leak check meant to exist here, or should it leave the checks list?\n2. Pup count: the `bugs` transcript has 7 pup start calls, 1 failed with `bloodhound ignored its signal 2 times in a row: a runaway plugin in the hooks worker`, 6 went through, and the pack file counted 4. Two successful starts were not counted.\n3. The flow pack noted that its first screenshots timed out (\"script injection timed out\") until it used a scale 0.5 screenshot.\n\n## What is ready and what waits\n\n- Ready: the four reports and the overview in `docs/release/sniff-probe/`, untracked. Nothing is committed, merged or pushed. HEAD is still `f2069e4` on `probe/060`.\n- The server on port 4791 (pid 20720) was stopped by the alpha; the port is free.\n- Waiting on the test leader: `stop_run`, then the cleanup it lists (three background pack sessions `bh-order-total`, `bh-bugs`, `bh-checks`) and `followup.md`.\n- A pack may have left a Chrome tab or window open.\n- `worktree.bgIsolation` was already `none` and was not changed.\n",
+      "summary": {
+        "createdAt": "2026-11-29T21:05:31.138Z",
+        "goal": "Sniff test of the whole demo-shop repo before shipping (test run): code angle bugs, user flow order-total on http://127.0.0.1:4791, and the project's own checks. Topic: sniff-probe. Reports in docs/release/sniff-probe/.",
+        "id": "20261129-2105-sniff-test-of-the-whole",
+        "kind": "check",
+        "lastEventAt": "2026-11-29T21:29:00.538Z",
+        "needsYou": 0,
+        "packCostUsd": 2.3838196,
+        "packs": 3,
+        "state": "stopped"
+      }
+    },
+    "20261130-0900-add-dark-mode-to-the-settings": {
+      "alpha": {
+        "contextPct": 34.0,
+        "fiveHourPct": 41.0,
+        "heartbeat": "2026-11-30T00:28:50.361Z",
+        "paused": false,
+        "resetsAt": "2026-11-30T02:28:50.361Z",
+        "sessionId": "99999999-9999-4999-8999-999999999999",
+        "weekPct": 12.0
+      },
+      "criteria": [
+        "The settings page has a dark theme that follows the system",
+        "npm test is green on each branch"
+      ],
+      "decisions": [
+        "Three packs: theme (build), store (build), tests (check)",
+        "All packs on Sonnet 5.5"
+      ],
+      "folder": "/demo/data/runs/20261130-0900-add-dark-mode-to-the-settings",
+      "followup": null,
+      "log": [
+        {
+          "at": "2026-11-29T23:38:50.361Z",
+          "text": "run started: Add dark mode to the settings page of the demo shop",
+          "who": "run"
+        },
+        {
+          "at": "2026-11-29T23:39:50.361Z",
+          "text": "Caps: maxPack 3, maxPups 4, maxHeavy 2.",
+          "who": "alpha"
+        },
+        {
+          "at": "2026-11-29T23:40:50.361Z",
+          "text": "pack theme registered (build)",
+          "who": "theme"
+        },
+        {
+          "at": "2026-11-29T23:41:50.361Z",
+          "text": "pack store registered (build)",
+          "who": "store"
+        },
+        {
+          "at": "2026-11-29T23:42:50.361Z",
+          "text": "pack tests registered (check)",
+          "who": "tests"
+        },
+        {
+          "at": "2026-11-29T23:58:50.361Z",
+          "text": "store asked the alpha",
+          "who": "store"
+        },
+        {
+          "at": "2026-11-30T00:16:50.361Z",
+          "text": "tests signed off (commit none)",
+          "who": "tests"
+        }
+      ],
+      "mandate": "Decide everything reversible yourself. Merge only after approval. Never push.",
+      "packs": [
+        {
+          "branch": null,
+          "contextPct": 15.0,
+          "costUsd": 0.42,
+          "cwd": "/demo/projects/demo-shop",
+          "findings": null,
+          "kind": "build",
+          "lastFromAlpha": "Keep the default light until the tests pack is done.",
+          "lastProgressAt": "2026-11-30T00:23:50.361Z",
+          "lastStep": "SendMessage",
+          "model": "sonnet",
+          "name": "store",
+          "needs": {
+            "kind": "question",
+            "what": "Should the choice be saved per user or per device?"
+          },
+          "pups": 0,
+          "pupsRunning": 0,
+          "question": "Should the choice be saved per user or per device?",
+          "rejections": 0,
+          "report": null,
+          "screens": [],
+          "sessionId": "22222222-aaaa-4bbb-8ccc-000000000002",
+          "status": "waiting",
+          "updatedAt": "2026-11-30T00:26:50.361Z",
+          "verdict": null
+        },
+        {
+          "branch": null,
+          "contextPct": 12.0,
+          "costUsd": 0.28,
+          "cwd": "/demo/projects/demo-shop",
+          "findings": null,
+          "kind": "check",
+          "lastFromAlpha": "Run the whole suite once the store pack is merged.",
+          "lastProgressAt": "2026-11-30T00:16:50.361Z",
+          "lastStep": "Bash",
+          "model": "sonnet",
+          "name": "tests",
+          "needs": null,
+          "pups": 1,
+          "pupsRunning": 0,
+          "question": null,
+          "rejections": 0,
+          "report": "docs/release/dark-mode/tests.md",
+          "screens": [],
+          "sessionId": "33333333-aaaa-4bbb-8ccc-000000000003",
+          "status": "review",
+          "updatedAt": "2026-11-30T00:26:50.361Z",
+          "verdict": null
+        },
+        {
+          "branch": null,
+          "contextPct": 22.0,
+          "costUsd": 0.91,
+          "cwd": "/demo/projects/demo-shop",
+          "findings": null,
+          "kind": "build",
+          "lastFromAlpha": null,
+          "lastProgressAt": "2026-11-29T23:48:50.361Z",
+          "lastStep": "Edit",
+          "model": "sonnet",
+          "name": "theme",
+          "needs": {
+            "kind": "howl",
+            "what": "silent 40 min"
+          },
+          "pups": 2,
+          "pupsRunning": 2,
+          "question": null,
+          "rejections": 0,
+          "report": null,
+          "screens": [],
+          "sessionId": "11111111-aaaa-4bbb-8ccc-000000000001",
+          "status": "working",
+          "updatedAt": "2026-11-30T00:26:50.361Z",
+          "verdict": null
+        }
+      ],
+      "report": null,
+      "summary": {
+        "createdAt": "2026-11-29T23:38:50.361Z",
+        "goal": "Add dark mode to the settings page of the demo shop",
+        "id": "20261130-0900-add-dark-mode-to-the-settings",
+        "kind": "mixed",
+        "lastEventAt": "2026-11-30T00:16:50.361Z",
+        "needsYou": 2,
+        "packCostUsd": 1.6099999999999999,
+        "packs": 3,
+        "state": "live"
+      }
+    }
+  },
+  "images": {
+    "/demo/projects/demo-shop/docs/release/sniff-probe/order-total/01-form.jpg": "data:image/jpeg;base64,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",
+    "/demo/projects/demo-shop/docs/release/sniff-probe/order-total/02-total.jpg": "data:image/jpeg;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//2Q==",
+    "/demo/projects/demo-shop/docs/release/sniff-probe/order-total/Q1-confirm.jpg": "data:image/jpeg;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/2Q=="
+  },
+  "runs": [
+    {
+      "createdAt": "2026-11-29T23:38:50.361Z",
+      "goal": "Add dark mode to the settings page of the demo shop",
+      "id": "20261130-0900-add-dark-mode-to-the-settings",
+      "kind": "mixed",
+      "lastEventAt": "2026-11-30T00:16:50.361Z",
+      "needsYou": 2,
+      "packCostUsd": 1.6099999999999999,
+      "packs": 3,
+      "state": "live"
+    },
+    {
+      "createdAt": "2026-11-29T21:05:31.138Z",
+      "goal": "Sniff test of the whole demo-shop repo before shipping (test run): code angle bugs, user flow order-total on http://127.0.0.1:4791, and the project's own checks. Topic: sniff-probe. Reports in docs/release/sniff-probe/.",
+      "id": "20261129-2105-sniff-test-of-the-whole",
+      "kind": "check",
+      "lastEventAt": "2026-11-29T21:29:00.538Z",
+      "needsYou": 0,
+      "packCostUsd": 2.3838196,
+      "packs": 3,
+      "state": "stopped"
+    },
+    {
+      "createdAt": "2026-11-29T19:51:52.047Z",
+      "goal": "Test run: two tiny research packs about the sandbox folder demo-shop (no web). Pack files counts the files in src/, pack tests counts the files in test/.",
+      "id": "20261129-1951-test-run-two-tiny-resear",
+      "kind": "research",
+      "lastEventAt": "2026-11-29T19:58:35.379Z",
+      "needsYou": 0,
+      "packCostUsd": 1.2992772000000001,
+      "packs": 3,
+      "state": "stopped"
+    },
+    {
+      "createdAt": "2026-11-28T22:34:30.923Z",
+      "goal": "Add a small text utils library (slug, title, anchor) to this Node repo",
+      "id": "20261128-2234-add-a-small-text-utils-l",
+      "kind": "build",
+      "lastEventAt": "2026-11-28T22:36:30.949Z",
+      "needsYou": 0,
+      "packCostUsd": 0.7883855,
+      "packs": 2,
+      "state": "ended"
+    }
+  ]
+}
