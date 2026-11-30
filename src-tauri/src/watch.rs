@@ -107,7 +107,22 @@ pub fn tray_text(live: &[LiveRun], five_hour: Option<f64>) -> String {
     t
 }
 
+/// The tray icon, plain and with the red dot. macOS has its own pair: the window icon is a dark square
+/// that turns to noise at menu bar size, and a dot in its corner would cover the blood drop.
+#[cfg(target_os = "macos")]
+fn tray_icons(_: &AppHandle) -> Option<(Image<'static>, Image<'static>)> {
+    Some((tauri::include_image!("./icons/tray-mac.png"), tauri::include_image!("./icons/tray-mac-dot.png")))
+}
+
+#[cfg(not(target_os = "macos"))]
+fn tray_icons(app: &AppHandle) -> Option<(Image<'static>, Image<'static>)> {
+    let i = app.default_window_icon()?;
+    let (w, h) = (i.width(), i.height());
+    Some((Image::new_owned(i.rgba().to_vec(), w, h), Image::new_owned(with_dot(i.rgba(), w, h), w, h)))
+}
+
 /// The icon with a red disc in the bottom right corner.
+#[cfg(any(not(target_os = "macos"), test))]
 pub fn with_dot(rgba: &[u8], w: u32, h: u32) -> Vec<u8> {
     let mut out = rgba.to_vec();
     let (cx, cy, r) = (0.75 * w as f64, 0.75 * h as f64, 0.22 * w.min(h) as f64);
@@ -150,7 +165,7 @@ pub fn hide_to_tray(app: &AppHandle) {
 
 pub fn setup(app: &AppHandle) -> tauri::Result<()> {
     let menu = Menu::with_items(app, &[&MenuItem::with_id(app, "open", "Open", true, None::<&str>)?, &MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?])?;
-    let base = app.default_window_icon().map(|i| Image::new_owned(i.rgba().to_vec(), i.width(), i.height()));
+    let icons = tray_icons(app);
     let tray = TrayIconBuilder::new()
         .tooltip("Bloodhound")
         .menu(&menu)
@@ -165,8 +180,8 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
                 show_main(t.app_handle());
             }
         });
-    let tray = match &base {
-        Some(i) => tray.icon(i.clone()),
+    let tray = match &icons {
+        Some((plain, _)) => tray.icon(plain.clone()),
         None => tray,
     }
     .build(app)?;
@@ -196,9 +211,8 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
             }
             let dot = live.iter().any(|r| !r.asks.is_empty());
             if dot != last_dot {
-                if let Some(i) = &base {
-                    let img = if dot { Image::new_owned(with_dot(i.rgba(), i.width(), i.height()), i.width(), i.height()) } else { i.clone() };
-                    let _ = tray.set_icon(Some(img));
+                if let Some((plain, dotted)) = &icons {
+                    let _ = tray.set_icon(Some(if dot { dotted } else { plain }.clone()));
                 }
                 last_dot = dot;
             }
