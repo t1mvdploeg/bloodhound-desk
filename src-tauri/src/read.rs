@@ -784,7 +784,12 @@ mod tests {
 
     #[test]
     fn report_paths_must_be_plain_relative() {
-        for bad in ["/srv/x/r.md", r"\srv\x\r.md", "../r.md", "C:r.md", r"C:\r.md"] {
+        for bad in ["/srv/x/r.md", "../r.md"] {
+            assert!(!safe_relative(bad), "{bad}");
+        }
+        // Elsewhere `\` and `C:` are plain file name characters, so these stay inside the folder.
+        #[cfg(windows)]
+        for bad in [r"\srv\x\r.md", "C:r.md", r"C:\r.md"] {
             assert!(!safe_relative(bad), "{bad}");
         }
         assert!(safe_relative("docs/release/x/r.md"));

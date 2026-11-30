@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://github.com/t1mvdploeg/bloodhound-desk/actions/workflows/ci.yml"><img src="https://github.com/t1mvdploeg/bloodhound-desk/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
   <img src="https://img.shields.io/badge/Tauri-2-24C8DB" alt="Tauri 2">
-  <img src="https://img.shields.io/badge/version-0.2.0-FA5252" alt="version 0.2.0">
+  <img src="https://img.shields.io/badge/version-0.2.1-FA5252" alt="version 0.2.1">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 
@@ -72,7 +72,7 @@ Or look at the demo data in a browser: `npm run dev`, then open `http://localhos
 
 The app lives in the tray. Its tooltip reads `Bloodhound · 1 live · 1 need you · 5-hour 41%`, and the icon gets a red dot while something waits for you. Closing the window hides it to the tray (it says so once per start); use Quit in the tray menu to end the app.
 
-A Windows notification appears when a pack asks a question or gets stuck (**NEEDS YOU**), and when a hunt pauses or resumes for the usage limit. Not when a hunt finishes or a pack howls. Nothing is sent for what already waited when the app started.
+A notification appears when a pack asks a question or gets stuck (**NEEDS YOU**), and when a hunt pauses or resumes for the usage limit. Not when a hunt finishes or a pack howls. Nothing is sent for what already waited when the app started.
 
 ## Buttons
 
@@ -85,7 +85,7 @@ Each button opens a terminal, a folder or a file, except Stop hunt, Export and t
 | New hunt | `claude '/bloodhound:<kind> <goal>'` in the folder you pick (`nose`, the code review, needs plugin 0.7) |
 | Stop hunt | asks the alpha to stop, through `~/.claude/bloodhound/stop-request.json`; it picks the request up within 30 s. A hunt whose alpha is dead opens a terminal with `/bloodhound-stop` instead |
 | Export | saves the report as one standalone HTML file in your Downloads folder (`bloodhound-<id>.html`, no scripts, no network); Show in folder selects it |
-| Open folder | the hunt's folder in Explorer |
+| Open folder | the hunt's folder in Explorer or Finder |
 
 ## The intro
 
