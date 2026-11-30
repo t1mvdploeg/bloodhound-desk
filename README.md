@@ -19,11 +19,18 @@
 
 [Bloodhound](https://github.com/t1mvdploeg/bloodhound) is a Claude Code plugin where one session (the alpha) runs other sessions (packs) and checks their work. Its pane in the terminal shows the hunt while it goes. Bloodhound Desk is a separate desktop app for everything the pane is too small for: what needs you right now, every pack side by side, and a full report once the hunt is over.
 
-![The live view: a question and a silent pack that need you, three packs with cost, pups and context](assets/live.png)
+![The live view: two packs with a question for you, three packs with cost, pups and context, and the limit meter](assets/live.png)
 
 ## Start
 
-You need Node 22+, Rust (stable) and, on Windows, Windows Terminal. The buttons run PowerShell 7 (`pwsh`) when it is installed, else Windows PowerShell.
+The app does not include the plugin: it only reads what the plugin writes. Install the plugin in Claude Code first (0.7 or later for Stop hunt and the alpha's cost):
+
+```sh
+claude plugin marketplace add t1mvdploeg/bloodhound
+claude plugin install bloodhound@bloodhound
+```
+
+For the app you need Node 22+, Rust (stable) and, on Windows, Windows Terminal. The buttons run PowerShell 7 (`pwsh`) when it is installed, else Windows PowerShell.
 
 ```sh
 npm install
