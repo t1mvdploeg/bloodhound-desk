@@ -2,6 +2,24 @@
 export type RunState = 'live' | 'stopped' | 'ended'
 export type RunKind = 'build' | 'check' | 'research' | 'mixed' | 'unknown'
 
+export interface Usage {
+  fiveHourPct: number | null
+  weekPct: number | null
+  at: string | null
+  fiveResetsAt: string | null
+  weekResetsAt: string | null
+}
+
+/** null = not set (or out of bounds): the plugin's default applies (3 packs, 4 pups, 2 heavy). */
+export interface Kennel {
+  maxPack: number | null
+  maxPups: number | null
+  maxHeavy: number | null
+  noNewAt: number
+  pause5hAt: number
+  pauseWeekAt: number
+}
+
 export interface RunSummary {
   id: string
   goal: string
@@ -9,8 +27,13 @@ export interface RunSummary {
   state: RunState
   kind: RunKind
   packs: number
-  /** Sum of the packs' cost; the alpha's own cost is not recorded. */
+  /** Sum of the packs' cost (usd + before). */
   packCostUsd: number
+  /** null in runs from before the plugin recorded it: 'alpha not recorded'. */
+  alphaCostUsd: number | null
+  /** Full project path. */
+  project: string | null
+  usage: Usage | null
   needsYou: number
   lastEventAt: string | null
 }
@@ -80,9 +103,15 @@ export interface RunDetail {
   report: string | null
   followup: string | null
   folder: string
+  /** `current` names this hunt. */
+  current: boolean
+  /** Set while a stop request of the desk waits for the plugin. */
+  stopAskedAt: string | null
+  /** Text of the sniff overview.md. */
+  overview: string | null
 }
 
-export type StartMode = 'alpha' | 'sniff' | 'dig' | 'fetch' | 'hunt' | 'trail'
+export type StartMode = 'alpha' | 'sniff' | 'dig' | 'fetch' | 'nose' | 'trail'
 
 /** Everything the UI may ask of the backend. `tauriApi` and `demoApi` (fixtures/demo.json, plain browser) both implement it. */
 export interface Api {
@@ -96,5 +125,15 @@ export interface Api {
   openFolder(runId: string): Promise<void>
   /** Folders used by earlier runs, newest first, for the New run dialog. */
   recentFolders(): Promise<string[]>
+  /** Asks the plugin to stop this hunt (writes stop-request.json). */
+  requestStop(runId: string): Promise<void>
+  /** Opens a terminal that runs /bloodhound-stop for a hunt whose alpha is gone. */
+  stopDeadRun(runId: string): Promise<void>
+  getKennel(): Promise<Kennel>
+  setKennel(maxPack: number, maxPups: number, maxHeavy: number): Promise<void>
+  resetKennel(): Promise<void>
+  /** Saves the report to Downloads; resolves to the saved path. */
+  exportReport(runId: string, html: string): Promise<string>
+  revealExport(runId: string): Promise<void>
   readonly demo: boolean
 }

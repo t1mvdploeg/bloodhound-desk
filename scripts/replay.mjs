@@ -48,6 +48,10 @@ const script = {
   4: (c) => c.pack('theme', (p) => { p.lastProgressAt = c.iso(); p.lastStep = 'Edit'; p.cost.usd += 0.05 }, 'theme made progress'),
   8: (c) => c.pack('theme', (p) => { p.status = 'review'; p.lastProgressAt = c.iso() }, 'theme signed off for review'),
   12: (c) => c.pack('theme', (p) => { p.status = 'approved'; p.cost.running = 0 }, 'verdict theme: approved (round 1)'),
+  6: (c) => c.pack('tests', (p) => { p.status = 'waiting'; p.question = 'Should the dark theme follow the system by default?'; p.lastProgressAt = c.iso() }, 'tests asked a question'),
+  10: (c) => c.pack('tests', (p) => { p.status = 'working'; p.question = null; p.lastProgressAt = c.iso() }, 'alpha: tests answered, working again'),
+  14: (c) => c.alpha((a) => { a.paused = 'usage' }, 'alpha: paused, usage limit'),
+  20: (c) => c.alpha((a) => { a.paused = null }, 'alpha: resumed'),
   16: (c) => c.pack('store', (p) => { p.status = 'working'; p.question = null; p.lastProgressAt = c.iso() }, 'alpha: store answered, working again'),
   24: (c) => c.pack('store', (p) => { p.status = 'review'; p.lastProgressAt = c.iso() }, 'store signed off for review'),
   32: (c) => c.pack('store', (p) => { p.status = 'approved' }, 'verdict store: approved (round 1)'),
@@ -65,6 +69,10 @@ if (process.argv[1]?.endsWith('replay.mjs')) {
   const ctx = {
     iso: () => new Date().toISOString(),
     log: (line) => fs.appendFileSync(path.join(dir, 'log.md'), `${new Date().toISOString()} ${line}\n`),
+    alpha: (fn, line) => {
+      edit(path.join(dir, 'alpha.json'), fn)
+      ctx.log(line)
+    },
     pack: (name, fn, line) => {
       edit(path.join(dir, 'pack', `${name}.json`), (p) => { fn(p); p.updatedAt = ctx.iso() })
       ctx.log(line.startsWith('alpha:') || line.startsWith('verdict') ? line : `${name} ${line.replace(`${name} `, '')}`)
@@ -73,7 +81,7 @@ if (process.argv[1]?.endsWith('replay.mjs')) {
   let tick = 0
   const timer = setInterval(() => {
     tick++
-    edit(path.join(dir, 'alpha.json'), (a) => { a.heartbeat = ctx.iso() })
+    edit(path.join(dir, 'alpha.json'), (a) => { a.heartbeat = ctx.iso(); if (a.cost) a.cost.usd += 0.01 })
     script[tick]?.(ctx)
     if (tick >= TICKS) {
       clearInterval(timer)

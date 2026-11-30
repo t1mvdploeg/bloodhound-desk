@@ -1,6 +1,7 @@
 {
   "contextPct": 34,
-  "usage": { "fiveHour": 41, "week": 12, "resetsAt": "${NOW+120M}" },
+  "cost": { "usd": 0.18, "before": 0.05, "session": "99999999-9999-4999-8999-999999999999" },
+  "usage": { "fiveHour": 41, "week": 12, "resetsAt": "${NOW+120M}", "at": "${NOW-3M}", "fiveResetsAt": "${NOW+120M}", "weekResetsAt": "${NOW+4000M}" },
   "paused": null,
   "sessionName": "99999999-9999-4999-8999-999999999999",
   "heartbeat": "${NOW}",

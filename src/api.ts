@@ -25,6 +25,13 @@ export const tauriApi: Api = {
   startRun: (dir, mode, goal) => call('start_run', { dir, mode, goal }),
   openFolder: (runId) => call('open_folder', { runId }),
   recentFolders: () => call('recent_folders'),
+  requestStop: (runId) => call('request_stop', { runId }),
+  stopDeadRun: (runId) => call('stop_dead_run', { runId }),
+  getKennel: () => call('get_kennel'),
+  setKennel: (maxPack, maxPups, maxHeavy) => call('set_kennel', { maxPack, maxPups, maxHeavy }),
+  resetKennel: () => call('reset_kennel'),
+  exportReport: (runId, html) => call('export_report', { runId, html }),
+  revealExport: (runId) => call('reveal_export', { runId }),
 }
 
 interface DemoData { runs: RunSummary[]; details: Record<string, RunDetail>; images: Record<string, string> }
@@ -60,13 +67,18 @@ function load(): Promise<DemoData> {
 
 const demoRefusal = (what: string) => Promise.reject(new Error(`Demo data: ${what} only works in the desktop app.`))
 
+/** When the demo's Stop hunt was pressed, per hunt. */
+const stopAsked = new Map<string, number>()
+
 export const demoApi: Api = {
   demo: true,
   listRuns: async () => (await load()).runs,
   async getRun(id) {
     const d = (await load()).details[id]
-    if (!d) throw new Error(`No run ${id}.`)
-    return d
+    if (!d) throw new Error(`No hunt ${id}.`)
+    // `#run=<id>&stop=late` shows the demo's late stop without waiting 90 s
+    const at = /stop=late/.test(location.hash) ? Date.now() - 100000 : stopAsked.get(id)
+    return d.summary.state === 'live' && at ? { ...d, stopAskedAt: new Date(at).toISOString() } : d
   },
   async readImage(runId, pack, path) {
     const d = (await load()).details[runId]
@@ -77,13 +89,20 @@ export const demoApi: Api = {
   },
   attachPack: (_r, pack) => demoRefusal(`Attach (${pack})`),
   resumeAlpha: () => demoRefusal('Resume alpha'),
-  startRun: (_d, mode: StartMode) => demoRefusal(`New run (${mode})`),
+  startRun: (_d, mode: StartMode) => demoRefusal(`New hunt (${mode})`),
   openFolder: () => demoRefusal('Open folder'),
   async recentFolders() {
     const seen = new Set<string>()
     for (const d of Object.values((await load()).details)) for (const p of d.packs) if (p.cwd) seen.add(projectRoot(p.cwd))
     return [...seen]
   },
+  async requestStop(id) { stopAsked.set(id, Date.now()) },
+  stopDeadRun: () => demoRefusal('Stop hunt'),
+  getKennel: async () => ({ maxPack: null, maxPups: null, maxHeavy: null, noNewAt: 85, pause5hAt: 95, pauseWeekAt: 98 }),
+  setKennel: () => demoRefusal('Kennel'),
+  resetKennel: () => demoRefusal('Kennel'),
+  exportReport: () => demoRefusal('Export'),
+  revealExport: () => demoRefusal('Export'),
 }
 
 export const pickApi = (): Api => (window.__TAURI__ ? tauriApi : demoApi)

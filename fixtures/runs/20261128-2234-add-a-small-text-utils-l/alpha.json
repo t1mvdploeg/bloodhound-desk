@@ -1,5 +1,6 @@
 {
   "contextPct": 10,
+  "cost": { "usd": 0.31, "before": 0, "session": null },
   "usage": {
     "fiveHour": 20,
     "week": 60,

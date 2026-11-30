@@ -6,6 +6,8 @@ const host = (globalThis as { process?: { env: Record<string, string | undefined
 export default defineConfig({
   // keep Rust errors visible
   clearScreen: false,
+  // public/ holds only the demo fixtures: they stay out of a build
+  build: { copyPublicDir: false },
   // vitest: the .mjs files in tests/ are node --test files.
   test: { include: ["tests/**/*.test.ts"] },
   // tauri expects a fixed port: fail if it is taken

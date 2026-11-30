@@ -3,7 +3,7 @@
 use base64::Engine;
 use std::path::{Path, PathBuf};
 
-pub const MODES: [&str; 6] = ["alpha", "sniff", "dig", "fetch", "hunt", "trail"];
+pub const MODES: [&str; 6] = ["alpha", "sniff", "dig", "fetch", "nose", "trail"];
 
 /// PowerShell single-quoted string. PowerShell also reads the typographic single quotes as quotes, so every
 /// kind becomes an escaped ASCII quote (`''`); the typographic mark turns into a plain apostrophe.
@@ -41,14 +41,14 @@ pub fn attach_command(session_id: &str) -> Result<String, String> {
 
 pub fn resume_command(session_id: &str) -> Result<String, String> {
     if !uuid_shaped(session_id) {
-        return Err("This run has no usable alpha session id.".into());
+        return Err("This hunt has no usable alpha session id.".into());
     }
     Ok(format!("claude --resume {session_id}"))
 }
 
 pub fn start_command(mode: &str, goal: &str) -> Result<String, String> {
     if !MODES.contains(&mode) {
-        return Err(format!("Unknown kind of run: {mode}"));
+        return Err(format!("Unknown kind of hunt: {mode}"));
     }
     // claude is a PowerShell shim that passes the text on to a native process: keep ASCII double quotes and
     // trailing backslashes out of that command line (a typographic quote reads the same to the alpha).
@@ -104,6 +104,24 @@ pub fn open_explorer(path: &Path) -> Result<(), String> {
     std::process::Command::new("explorer.exe").arg(path).spawn().map(|_| ()).map_err(|e| format!("Could not open Explorer: {e}"))
 }
 
+pub const STOP_COMMAND: &str = "claude '/bloodhound-stop'";
+
+/// Explorer with the file selected. `raw_arg` because Explorer wants `/select,"path"` as one argument.
+#[cfg(windows)]
+pub fn reveal(path: &Path) -> Result<(), String> {
+    use std::os::windows::process::CommandExt;
+    std::process::Command::new("explorer.exe")
+        .raw_arg(format!("/select,\"{}\"", path.display()))
+        .spawn()
+        .map(|_| ())
+        .map_err(|e| format!("Could not open Explorer: {e}"))
+}
+
+#[cfg(not(windows))]
+pub fn reveal(_path: &Path) -> Result<(), String> {
+    Err("Showing a file is only built for Windows so far.".into())
+}
+
 #[cfg(not(windows))]
 pub fn open_explorer(_path: &Path) -> Result<(), String> {
     Err("Opening a folder is only built for Windows so far.".into())
@@ -136,7 +154,7 @@ mod tests {
         assert!(start_command("sniff", &"x".repeat(2001)).is_err());
         assert_eq!(start_command("sniff", " fix it's\r\nnow ").unwrap(), "claude '/bloodhound:sniff fix it''s now'");
         assert!(start_command("alpha", "a; $(calc) \u{2019}").unwrap().ends_with("a; $(calc) '''"));
-        assert_eq!(start_command("hunt", "say \"hi\" \\\\").unwrap(), "claude '/bloodhound:hunt say \u{201D}hi\u{201D}'");
+        assert_eq!(start_command("nose", "say \"hi\" \\\\").unwrap(), "claude '/bloodhound:nose say \u{201D}hi\u{201D}'");
     }
 
     #[cfg(windows)]

@@ -1,0 +1,101 @@
+/* The report of a finished hunt (1A content, 2A look): the outcome first, then what to do, findings, screens and the record.
+   Also inlined into an export with tokens.css only, so nothing here may lean on shell.css. */
+.report .goal { margin: 0; font-size: 15px; color: var(--text2); text-wrap: pretty; overflow-wrap: anywhere; }
+
+/* ---------- outcome ---------- */
+.report .outcome { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 24px 40px; margin-top: 22px; padding: 26px 0 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.report .outcome.solo { grid-template-columns: minmax(0, 1fr); }
+.report .eyebrow { font: 12px var(--mono); color: var(--meta); }
+.report .verdict { margin: 10px 0 0; font: 600 46px/1.05 var(--sans); letter-spacing: -.02em; }
+.report .verdict.bad { color: var(--red); }
+.report .why { margin: 14px 0 0; max-width: 40em; font-size: 16.5px; line-height: 1.5; color: var(--ink); text-wrap: pretty; overflow-wrap: anywhere; }
+.report .trust { margin: 10px 0 0; max-width: 48em; font-size: 13px; color: var(--text2); }
+.report .facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--meta); }
+.report .facts b { font-weight: 500; color: var(--ink); }
+.report .checked { padding-left: 24px; border-left: 1px solid var(--line); }
+.report .checked .eyebrow { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; }
+.report .checked .eyebrow span { color: var(--text2); }
+.report .part { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 1px 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+.report .mk { width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; border: 1.5px solid var(--meta); }
+.report .mk.ok { background: var(--ink); border-color: var(--ink); }
+.report .mk.bad { background: var(--red); border-color: var(--red); }
+.report .mk.skip { border-style: dashed; }
+.report .mk.off { border-color: var(--ctl); }
+.report .part .n { font-size: 13.5px; color: var(--ink); overflow-wrap: anywhere; }
+.report .part .r { grid-column: 2; font-size: 12.5px; color: var(--text2); overflow-wrap: anywhere; }
+.report .part .r b { font-weight: 500; color: var(--ink); }
+.report .part.bad .r b { color: var(--red); }
+.report .part.off .n, .report .part.off .r, .report .part.off .r b { color: var(--meta); }
+
+/* ---------- do next ---------- */
+.report ol.next { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.report ol.next li { counter-increment: step; display: grid; grid-template-columns: 28px minmax(0, 1fr); padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--ink); overflow-wrap: anywhere; }
+.report ol.next li:last-child { border-bottom: 1px solid var(--line); }
+.report ol.next li::before { content: counter(step); font: 13px/1.65 var(--mono); color: var(--meta); }
+.report .nextbar { display: flex; gap: 8px; margin-top: 12px; }
+
+/* ---------- findings ---------- */
+.report .finding { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.report .finding:last-child { border-bottom: 1px solid var(--line); }
+.report .finding .sev { font: 12px/1.9 var(--mono); color: var(--meta); text-transform: capitalize; }
+.report .finding .sev.critical, .report .finding .sev.high { color: var(--ink); font-weight: 500; }
+.report .finding .sev.medium { color: var(--text2); }
+.report .fh { display: flex; gap: 16px; align-items: baseline; }
+.report .fh .t { font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+.report .fh .mark { margin-left: auto; flex: none; font: 12px var(--mono); color: var(--meta); }
+.report .fh .mark.ok { color: var(--ink); }
+.report .fm { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 3px; font-size: 12.5px; color: var(--meta); }
+.report .fm code { color: var(--text2); overflow-wrap: anywhere; }
+.report .fm .fid { color: var(--ink); }
+.report .finding dl { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 12px; margin: 10px 0 0; font-size: 13px; }
+.report .finding dt { font: 12px/1.65 var(--mono); color: var(--meta); }
+.report .finding dd { margin: 0; color: var(--text2); overflow-wrap: anywhere; }
+.report .finding.refuted .t { color: var(--meta); text-decoration: line-through; }
+
+/* ---------- screens ---------- */
+.report .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.report .screens figure { margin: 0; min-width: 0; }
+.report .shot { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--step); cursor: zoom-in; aspect-ratio: 16 / 10; }
+.report .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.report .screens figure.full { grid-column: 1 / -1; }
+.report .screens figure.full .shot { aspect-ratio: auto; cursor: zoom-out; }
+.report .screens figure.full .shot img { height: auto; }
+.report .screens figure > img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r); }
+.report .screens figcaption { margin-top: 6px; font: 12px var(--mono); color: var(--meta); overflow-wrap: anywhere; }
+.report .screens figcaption b { margin-right: 8px; font-weight: 500; color: var(--text2); }
+.report .noimg { display: block; padding: 24px 12px; font: 12px var(--mono); color: var(--meta); }
+
+/* ---------- hunt record ---------- */
+.report .record details { margin-top: 0; }
+.report .record details + details { margin-top: -1px; }
+.report summary { display: flex; gap: 0 10px; align-items: baseline; }
+.report summary .s { margin-left: auto; font-size: 12px; color: var(--meta); text-align: right; }
+.report details > :not(summary) { margin-bottom: 16px; }
+.report .ptable td { vertical-align: top; }
+.report .ptable td code { color: var(--ink); }
+.report .ptable td:nth-child(2) { white-space: nowrap; }
+.report .ptable td.no { color: var(--red); }
+.report .ptable td.said { min-width: 260px; }
+.report .md { max-width: 780px; font-size: 14px; color: var(--text2); overflow-wrap: anywhere; }
+.report .md h3, .report .md h4, .report .md h5, .report .md h6 { margin: 18px 0 6px; font: 600 14px/1.4 var(--sans); color: var(--ink); }
+.report .md > :first-child { margin-top: 4px; }
+.report .md p, .report .md ul, .report .md ol { margin: 8px 0; }
+.report .md ul, .report .md ol { padding-left: 20px; }
+.report .md li { margin-bottom: 4px; }
+.report .md li::marker { color: var(--meta); }
+.report .md code { color: var(--ink); }
+.report .md strong { color: var(--ink); font-weight: 600; }
+.report .md pre { margin: 8px 0; padding: 12px 14px; white-space: pre-wrap; background: var(--step); border-radius: var(--r); font: 12.5px/1.55 var(--mono); }
+.report .md blockquote { margin: 8px 0; padding-left: 12px; border-left: 2px solid var(--ctl); }
+.report .md hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+.report .md .tablewrap { overflow-x: auto; margin: 8px 0; }
+.report .md th, .report .md td { padding: 7px 12px; }
+
+/* the export has no script: everything is open and the log does not scroll */
+.report.export .log { max-height: none; }
+.report.export .screens { grid-template-columns: minmax(0, 1fr); }
+
+@media (max-width: 1100px) {
+  .report .outcome { grid-template-columns: minmax(0, 1fr); }
+  .report .checked { padding-left: 0; border-left: 0; }
+}

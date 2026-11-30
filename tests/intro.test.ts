@@ -1,35 +1,43 @@
 import { describe, expect, it } from 'vitest'
-import { introFrame } from '../src/intro'
+import { introCells, poseAt, statusText } from '../src/intro'
 import { CELLS, COLS, ROWS } from '../src/logo8a'
 
-const steps = Array.from({ length: 201 }, (_, i) => i / 200)
-
-describe('intro', () => {
-  it('final frame equals logo', () => {
-    const f = introFrame(1)
-    expect(f.cells).toEqual(CELLS)
-    expect(f.word).toBe(10)
-    expect(f.edge).toBe(0)
+describe('intro 1C', () => {
+  it('rest pose is the logo', () => {
+    expect(introCells(0, false)).toEqual(CELLS)
   })
 
-  it('no trail before nose', () => {
-    // the drops show up only once the nose has reached them: while the hound walks, none is visible
-    for (const p of steps) {
-      const f = introFrame(p)
-      const trail = f.cells.filter((c) => c.layer === 'trail')
-      if (f.nose < 45) expect(trail, `progress ${p}`).toEqual([])
-    }
-    expect(introFrame(0.2).nose).toBeLessThan(45)
-    expect(introFrame(0.2).cells.some((c) => c.layer === 'trail')).toBe(false)
+  it('poses follow the 1C timeline', () => {
+    expect(poseAt(0).pose).toBe(0)
+    expect(poseAt(300).pose).toBe(1)
+    expect(poseAt(400).pose).toBe(2)
+    expect(poseAt(800).pose).toBe(1)
+    expect(poseAt(900).pose).toBe(0)
+    expect(poseAt(1050).sniff).toBe(true)
+    expect(poseAt(1200).sniff).toBe(false)
+    expect(poseAt(2000)).toEqual({ pose: 0, sniff: false })
   })
 
-  it('frames are within grid', () => {
-    for (const p of steps) {
-      for (const c of introFrame(p).cells) {
-        expect(c.c >= 0 && c.c < COLS && c.r >= 0 && c.r < ROWS, `progress ${p} cell ${c.r},${c.c}`).toBe(true)
+  it('lifted head stays on the grid', () => {
+    for (const pose of [0, 1, 2] as const) {
+      for (const sniff of [false, true]) {
+        const cells = introCells(pose, sniff)
+        for (const c of cells) expect(c.r >= 0 && c.r < ROWS && c.c >= 0 && c.c < COLS, `${pose} ${sniff} ${c.r},${c.c}`).toBe(true)
+        expect(new Set(cells.map((c) => `${c.r},${c.c}`)).size, `${pose} ${sniff}`).toBe(cells.length)
       }
-      const seen = new Set(introFrame(p).cells.map((c) => `${c.r},${c.c}`))
-      expect(seen.size, `progress ${p}: two cells on one spot`).toBe(introFrame(p).cells.length)
     }
+  })
+
+  it('snout tilts two rows up', () => {
+    const src = CELLS.find((c) => c.r === 15 && c.c === 40)!
+    expect(introCells(2, false).some((c) => c.r === 13 && c.c === 40 && c.ch === src.ch)).toBe(true)
+  })
+
+  it('status words', () => {
+    expect(statusText(0, null)).toBe('sniffing out your hunts…')
+    expect(statusText(1, null)).toBe('reading hunts…')
+    expect(statusText(2, { total: 3, live: 1 })).toBe('3 hunts · 1 live')
+    expect(statusText(2, { total: 1, live: 0 })).toBe('1 hunt')
+    expect(statusText(2, { total: 0, live: 0 })).toBe('no hunts yet')
   })
 })

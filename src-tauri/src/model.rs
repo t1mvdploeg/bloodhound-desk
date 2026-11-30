@@ -23,6 +23,29 @@ pub enum RunKind {
     Unknown,
 }
 
+/// The newest usage measurement of a run (alpha or pack), with the alpha's reset times.
+#[derive(Serialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Usage {
+    pub five_hour_pct: Option<f64>,
+    pub week_pct: Option<f64>,
+    pub at: Option<String>,
+    pub five_resets_at: Option<String>,
+    pub week_resets_at: Option<String>,
+}
+
+/// The plugin's limits from `kennel.json`; `None` = not set or out of bounds, i.e. the plugin's default.
+#[derive(Serialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Kennel {
+    pub max_pack: Option<u32>,
+    pub max_pups: Option<u32>,
+    pub max_heavy: Option<u32>,
+    pub no_new_at: f64,
+    pub pause5h_at: f64,
+    pub pause_week_at: f64,
+}
+
 #[derive(Serialize, Clone, Debug)]
 #[serde(rename_all = "camelCase")]
 pub struct RunSummary {
@@ -32,8 +55,13 @@ pub struct RunSummary {
     pub state: RunState,
     pub kind: RunKind,
     pub packs: u32,
-    /// Sum of `cost.usd` over the packs (the alpha's own cost is not recorded).
+    /// Sum of `usd + before` over the packs.
     pub pack_cost_usd: f64,
+    /// `before + usd` of the alpha; None in runs from before the plugin recorded it.
+    pub alpha_cost_usd: Option<f64>,
+    /// Full project path (`project_dir` of the first pack's cwd).
+    pub project: Option<String>,
+    pub usage: Option<Usage>,
     pub needs_you: u32,
     /// Timestamp of the last log line, or `created_at`.
     pub last_event_at: Option<String>,
@@ -152,4 +180,10 @@ pub struct RunDetail {
     pub followup: Option<String>,
     /// Absolute path of the run folder.
     pub folder: String,
+    /// `current` names this run.
+    pub current: bool,
+    /// When the desk asked this run to stop and the plugin has not yet answered; filled by the `get_run` command.
+    pub stop_asked_at: Option<String>,
+    /// Text of the sniff `overview.md`.
+    pub overview: Option<String>,
 }

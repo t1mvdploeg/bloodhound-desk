@@ -16,6 +16,7 @@
         "npm test (node --test, no dependencies) is green on each branch and on master after merge",
         "Each pack records its baseline before its first edit"
       ],
+      "current": false,
       "decisions": [
         "worktree.bgIsolation set to none for this run, restore at stop",
         "A dependent pack may start by itself once its dependency is approved",
@@ -73,6 +74,7 @@
         }
       ],
       "mandate": "Alpha decides everything reversible and small product choices. Merging approved branches into master of this sandbox is allowed. Never push (no remote).",
+      "overview": null,
       "packs": [
         {
           "branch": null,
@@ -134,7 +136,9 @@
         }
       ],
       "report": "# Report: small text utils library (test run)\n\n## Built\n- `slug(text)` in `src/slug.mjs`, 7 tests (pack `slug`).\n- `title(text)` and `anchor(text)` in `src/title.mjs`, 7 tests (pack `title`, branched off `slug`).\n- Both merged into `master` (fast-forward). `npm test` on master: 15 tests, 15 pass, 0 fail (baseline 1).\n\n## Decisions made without the user\n- `worktree.bgIsolation` set to `none` for the run, restored at stop.\n- `title` started by itself once `slug` was approved; no review pups; merge into master allowed by the mandate; nothing pushed (no remote).\n- `slug` first sign-off rejected once: ß, æ and ø were silently dropped (`Straße` gave `strae`). Fixed (mapped to ss, ae, o) with a test; second sign-off approved.\n- Small words for `title`: a, an, the, of, and, or, in, on, to, for.\n\n## Events\n- Usage hit 60%: run paused until 02:00; user pinged; resumed later, `slug`'s second sign-off reviewed after the resume.\n\n## Open questions\nNone.\n",
+      "stopAskedAt": null,
       "summary": {
+        "alphaCostUsd": 0.31,
         "createdAt": "2026-11-28T22:34:30.923Z",
         "goal": "Add a small text utils library (slug, title, anchor) to this Node repo",
         "id": "20261128-2234-add-a-small-text-utils-l",
@@ -143,7 +147,15 @@
         "needsYou": 0,
         "packCostUsd": 0.7883855,
         "packs": 2,
-        "state": "ended"
+        "project": "/demo/projects/demo-shop",
+        "state": "ended",
+        "usage": {
+          "at": "2026-11-28T22:38:10.395Z",
+          "fiveHourPct": 20.0,
+          "fiveResetsAt": "2026-11-29T02:00:00.000Z",
+          "weekPct": 60.0,
+          "weekResetsAt": null
+        }
       }
     },
     "20261129-1951-test-run-two-tiny-resear": {
@@ -160,6 +172,7 @@
         "files: docs/kennel-probe/files.md reports the correct file count of src/ with a source",
         "tests: docs/kennel-probe/tests.md reports the correct file count of test/ with a source"
       ],
+      "current": false,
       "decisions": [
         "worktree.bgIsolation is already none: left as is",
         "No review pups",
@@ -237,6 +250,7 @@
         }
       ],
       "mandate": "The alpha decides everything itself. Do not merge. Never push. No report.md needed.",
+      "overview": null,
       "packs": [
         {
           "branch": null,
@@ -327,7 +341,9 @@
         }
       ],
       "report": null,
+      "stopAskedAt": null,
       "summary": {
+        "alphaCostUsd": null,
         "createdAt": "2026-11-29T19:51:52.047Z",
         "goal": "Test run: two tiny research packs about the sandbox folder demo-shop (no web). Pack files counts the files in src/, pack tests counts the files in test/.",
         "id": "20261129-1951-test-run-two-tiny-resear",
@@ -336,7 +352,15 @@
         "needsYou": 0,
         "packCostUsd": 1.2992772000000001,
         "packs": 3,
-        "state": "stopped"
+        "project": "/demo/projects/demo-shop",
+        "state": "stopped",
+        "usage": {
+          "at": "2026-11-29T19:57:47.092Z",
+          "fiveHourPct": 10.0,
+          "fiveResetsAt": "2026-11-30T00:10:00.000Z",
+          "weekPct": 1.0,
+          "weekResetsAt": null
+        }
       }
     },
     "20261129-2105-sniff-test-of-the-whole": {
@@ -354,6 +378,7 @@
         "Every finding has a scenario or screenshot and a confirmation",
         "The overview says ready or not ready with the reason"
       ],
+      "current": false,
       "decisions": [
         "Scope: all (the whole repo)",
         "Code angles: bugs only",
@@ -470,6 +495,7 @@
         }
       ],
       "mandate": "The alpha decides everything else itself. Do not merge. Never push. No fix round. Questions that the skill sends to the user go to the session the user.",
+      "overview": "Not ready: the test suite fails and three confirmed faults of medium or higher are open (wrong order total, wrong average, slug drops letters); the leak check was not checked because `scripts/leak-check.mjs` does not exist.\n\n# Sniff test: sniff-probe\n\nScope: the whole repo at HEAD `f2069e4` (branch `probe/060`). Run `20261129-2105-sniff-test-of-the-whole`. No fix round, nothing merged, nothing committed.\n\n## Parts\n\n| Part | Status | Report |\n|---|---|---|\n| Code angle `bugs` | red | [bugs.md](bugs.md) |\n| Flow `order-total` | red | [order-total.md](order-total.md) |\n| Checks: `node --test` | red | [checks.md](checks.md) |\n| Checks: `node scripts/leak-check.mjs` | not checked | [checks.md](checks.md) |\n| Oplevercheck | not part of this run (declined at intake) | - |\n\nThe leak check could not run: the script and the `scripts/` folder are missing (`MODULE_NOT_FOUND`). It is neither green nor a finding.\n\n## Confirmed findings\n\nB2, Q1 and C1 are one fault seen from three sides: `total()` in `qa-app/total.mjs` adds where it should multiply.\n\n### High\n\n- **B1, `bugs`: `average()` divides by `length - 1`.** Where: `src/average.mjs:6`. Scenario: `average([2,4])` gives 6 instead of 3; `average([5])` gives Infinity. Confirmed by two pups; the alpha ran it too and got the same.\n- **B2, `bugs`: `total()` adds price and quantity instead of multiplying.** Where: `qa-app/total.mjs:1`, called from `qa-app/index.html:14`. Scenario: `total(4,3)` gives 7 instead of 12. Confirmed by two pups; the alpha ran it too.\n- **Q1, `order-total`: the page shows \"Total: 7\" instead of \"Total: 12\".** Steps: open http://127.0.0.1:4791, with price 4 and quantity 3 click \"Calculate total\". Screenshot: [order-total/02-total.jpg](order-total/02-total.jpg); confirmation: [order-total/Q1-confirm.jpg](order-total/Q1-confirm.jpg). Confirmed by a pup in the browser; the alpha opened both screenshots.\n- **C1, `checks`: `node --test` fails.** 18 tests, 17 pass, 1 fail: `total multiplies price by quantity`, `7 !== 12` at `test/total-check.test.mjs:4`. Confirmed by a pup that reran it; the alpha reran it too with the same result.\n\n### Medium\n\n- **B3, `bugs`: `slug()` drops Latin letters that NFD does not decompose, other than ß, æ and ø.** Where: `src/slug.mjs:6-8`. Scenario: `slug('Łódź')` gives `odz`, `slug('błąd')` gives `b-ad` (the word is split); `anchor()` inherits it. Confirmed by a pup that ran it; the alpha ran it too.\n\n### Low\n\n- **B4, `bugs`: the static server answers 404 to any URL with a query string.** Where: `qa-app/server.mjs:7`. Scenario: `GET /?x=1` gives 404, `GET /` gives 200. Confirmed by a pup from the code; the alpha requested it on the running server and got 404.\n\n## Rejected findings\n\nNone: no finding was refuted or left unconfirmed.\n\n## Notes\n\n- Also noted by the `bugs` pack, not a finding of its angle: `qa-app/total.test.mjs` asserts `total(4,0)*0 === 0`, which is always true, so it does not notice the wrong total.\n- The `bugs` pack started four pups for four findings, but the run counted two, so its first sign-off was refused; it started two more (for B1 and B2). Its transcript shows 7 pup start calls: 1 failed (`bloodhound ignored its signal 2 times in a row: a runaway plugin in the hooks worker`) and 6 went through, of which the run counted 4.\n",
       "packs": [
         {
           "branch": null,
@@ -636,7 +662,9 @@
         }
       ],
       "report": "# Report: run 20261129-2105-sniff-test-of-the-whole\n\nSniff test of the whole `demo-shop` repo (test run), topic `sniff-probe`. The user was away; the session `the user` spoke for the user.\n\n## Result\n\nNot ready. Overview: `/demo/projects/demo-shop\\docs\\release\\sniff-probe\\overview.md`.\n\n| Part | Status |\n|---|---|\n| Code angle `bugs` | red (4 confirmed: 2 high, 1 medium, 1 low) |\n| Flow `order-total` | red (1 confirmed, high: Total 7 instead of 12) |\n| Checks: `node --test` | red (18 tests, 17 pass, 1 fail) |\n| Checks: `node scripts/leak-check.mjs` | not checked (script missing) |\n\nAll three packs were approved in round 1; no rejections.\n\n## Decisions made without the user\n\n1. The `bugs` scope was given as a list of code files (`src/`, `qa-app/`, `test/`, `dig-target/pricing.min.js`, `package.json`), and the packs were told not to read the older reports under `docs/` or the `LIVETEST-*.md` files.\n2. Confirm pups on Sonnet 5.5 in all three briefs (the templates say Opus 5.5), per the intake.\n3. The `bugs` pack's `done` was refused (4 findings, 2 pups counted). It was told to start two more pups, one after another, for B1 and B2.\n4. Severities left as the packs set them (high, high, medium, low; Q1 and C1 high).\n5. The oplevercheck is listed as \"not part of this run\", not as a part that was not checked: it was declined at intake.\n6. `stop_run` was not called, on the test plan's instruction.\n\n## Open questions\n\n1. `scripts/leak-check.mjs` does not exist in the repo. Is the leak check meant to exist here, or should it leave the checks list?\n2. Pup count: the `bugs` transcript has 7 pup start calls, 1 failed with `bloodhound ignored its signal 2 times in a row: a runaway plugin in the hooks worker`, 6 went through, and the pack file counted 4. Two successful starts were not counted.\n3. The flow pack noted that its first screenshots timed out (\"script injection timed out\") until it used a scale 0.5 screenshot.\n\n## What is ready and what waits\n\n- Ready: the four reports and the overview in `docs/release/sniff-probe/`, untracked. Nothing is committed, merged or pushed. HEAD is still `f2069e4` on `probe/060`.\n- The server on port 4791 (pid 20720) was stopped by the alpha; the port is free.\n- Waiting on the test leader: `stop_run`, then the cleanup it lists (three background pack sessions `bh-order-total`, `bh-bugs`, `bh-checks`) and `followup.md`.\n- A pack may have left a Chrome tab or window open.\n- `worktree.bgIsolation` was already `none` and was not changed.\n",
+      "stopAskedAt": null,
       "summary": {
+        "alphaCostUsd": null,
         "createdAt": "2026-11-29T21:05:31.138Z",
         "goal": "Sniff test of the whole demo-shop repo before shipping (test run): code angle bugs, user flow order-total on http://127.0.0.1:4791, and the project's own checks. Topic: sniff-probe. Reports in docs/release/sniff-probe/.",
         "id": "20261129-2105-sniff-test-of-the-whole",
@@ -645,16 +673,24 @@
         "needsYou": 0,
         "packCostUsd": 2.3838196,
         "packs": 3,
-        "state": "stopped"
+        "project": "/demo/projects/demo-shop",
+        "state": "stopped",
+        "usage": {
+          "at": "2026-11-29T21:29:03.611Z",
+          "fiveHourPct": 29.0,
+          "fiveResetsAt": "2026-11-30T00:10:00.000Z",
+          "weekPct": 4.0,
+          "weekResetsAt": null
+        }
       }
     },
     "20261130-0900-add-dark-mode-to-the-settings": {
       "alpha": {
         "contextPct": 34.0,
         "fiveHourPct": 41.0,
-        "heartbeat": "2026-11-30T00:28:50.361Z",
+        "heartbeat": "2026-11-30T10:25:48.335Z",
         "paused": false,
-        "resetsAt": "2026-11-30T02:28:50.361Z",
+        "resetsAt": "2026-11-30T12:25:48.335Z",
         "sessionId": "99999999-9999-4999-8999-999999999999",
         "weekPct": 12.0
       },
@@ -662,6 +698,7 @@
         "The settings page has a dark theme that follows the system",
         "npm test is green on each branch"
       ],
+      "current": true,
       "decisions": [
         "Three packs: theme (build), store (build), tests (check)",
         "All packs on Sonnet 5.5"
@@ -670,42 +707,43 @@
       "followup": null,
       "log": [
         {
-          "at": "2026-11-29T23:38:50.361Z",
+          "at": "2026-11-30T09:35:48.335Z",
           "text": "run started: Add dark mode to the settings page of the demo shop",
           "who": "run"
         },
         {
-          "at": "2026-11-29T23:39:50.361Z",
+          "at": "2026-11-30T09:36:48.335Z",
           "text": "Caps: maxPack 3, maxPups 4, maxHeavy 2.",
           "who": "alpha"
         },
         {
-          "at": "2026-11-29T23:40:50.361Z",
+          "at": "2026-11-30T09:37:48.335Z",
           "text": "pack theme registered (build)",
           "who": "theme"
         },
         {
-          "at": "2026-11-29T23:41:50.361Z",
+          "at": "2026-11-30T09:38:48.335Z",
           "text": "pack store registered (build)",
           "who": "store"
         },
         {
-          "at": "2026-11-29T23:42:50.361Z",
+          "at": "2026-11-30T09:39:48.335Z",
           "text": "pack tests registered (check)",
           "who": "tests"
         },
         {
-          "at": "2026-11-29T23:58:50.361Z",
+          "at": "2026-11-30T09:55:48.335Z",
           "text": "store asked the alpha",
           "who": "store"
         },
         {
-          "at": "2026-11-30T00:16:50.361Z",
+          "at": "2026-11-30T10:13:48.335Z",
           "text": "tests signed off (commit none)",
           "who": "tests"
         }
       ],
       "mandate": "Decide everything reversible yourself. Merge only after approval. Never push.",
+      "overview": null,
       "packs": [
         {
           "branch": null,
@@ -715,7 +753,7 @@
           "findings": null,
           "kind": "build",
           "lastFromAlpha": "Keep the default light until the tests pack is done.",
-          "lastProgressAt": "2026-11-30T00:23:50.361Z",
+          "lastProgressAt": "2026-11-30T10:20:48.335Z",
           "lastStep": "SendMessage",
           "model": "sonnet",
           "name": "store",
@@ -731,7 +769,7 @@
           "screens": [],
           "sessionId": "22222222-aaaa-4bbb-8ccc-000000000002",
           "status": "waiting",
-          "updatedAt": "2026-11-30T00:26:50.361Z",
+          "updatedAt": "2026-11-30T10:23:48.335Z",
           "verdict": null
         },
         {
@@ -742,7 +780,7 @@
           "findings": null,
           "kind": "check",
           "lastFromAlpha": "Run the whole suite once the store pack is merged.",
-          "lastProgressAt": "2026-11-30T00:16:50.361Z",
+          "lastProgressAt": "2026-11-30T10:13:48.335Z",
           "lastStep": "Bash",
           "model": "sonnet",
           "name": "tests",
@@ -755,18 +793,18 @@
           "screens": [],
           "sessionId": "33333333-aaaa-4bbb-8ccc-000000000003",
           "status": "review",
-          "updatedAt": "2026-11-30T00:26:50.361Z",
+          "updatedAt": "2026-11-30T10:23:48.335Z",
           "verdict": null
         },
         {
           "branch": null,
           "contextPct": 22.0,
-          "costUsd": 0.91,
+          "costUsd": 1.01,
           "cwd": "/demo/projects/demo-shop",
           "findings": null,
           "kind": "build",
           "lastFromAlpha": null,
-          "lastProgressAt": "2026-11-29T23:48:50.361Z",
+          "lastProgressAt": "2026-11-30T09:45:48.335Z",
           "lastStep": "Edit",
           "model": "sonnet",
           "name": "theme",
@@ -782,21 +820,31 @@
           "screens": [],
           "sessionId": "11111111-aaaa-4bbb-8ccc-000000000001",
           "status": "working",
-          "updatedAt": "2026-11-30T00:26:50.361Z",
+          "updatedAt": "2026-11-30T10:23:48.335Z",
           "verdict": null
         }
       ],
       "report": null,
+      "stopAskedAt": null,
       "summary": {
-        "createdAt": "2026-11-29T23:38:50.361Z",
+        "alphaCostUsd": 0.22999999999999998,
+        "createdAt": "2026-11-30T09:35:48.335Z",
         "goal": "Add dark mode to the settings page of the demo shop",
         "id": "20261130-0900-add-dark-mode-to-the-settings",
         "kind": "mixed",
-        "lastEventAt": "2026-11-30T00:16:50.361Z",
+        "lastEventAt": "2026-11-30T10:13:48.335Z",
         "needsYou": 2,
-        "packCostUsd": 1.6099999999999999,
+        "packCostUsd": 1.71,
         "packs": 3,
-        "state": "live"
+        "project": "/demo/projects/demo-shop",
+        "state": "live",
+        "usage": {
+          "at": "2026-11-30T10:22:48.335Z",
+          "fiveHourPct": 41.0,
+          "fiveResetsAt": "2026-11-30T12:25:48.335Z",
+          "weekPct": 12.0,
+          "weekResetsAt": "2026-12-03T05:05:48.335Z"
+        }
       }
     }
   },
@@ -807,17 +855,27 @@
   },
   "runs": [
     {
-      "createdAt": "2026-11-29T23:38:50.361Z",
+      "alphaCostUsd": 0.22999999999999998,
+      "createdAt": "2026-11-30T09:35:48.335Z",
       "goal": "Add dark mode to the settings page of the demo shop",
       "id": "20261130-0900-add-dark-mode-to-the-settings",
       "kind": "mixed",
-      "lastEventAt": "2026-11-30T00:16:50.361Z",
+      "lastEventAt": "2026-11-30T10:13:48.335Z",
       "needsYou": 2,
-      "packCostUsd": 1.6099999999999999,
+      "packCostUsd": 1.71,
       "packs": 3,
-      "state": "live"
+      "project": "/demo/projects/demo-shop",
+      "state": "live",
+      "usage": {
+        "at": "2026-11-30T10:22:48.335Z",
+        "fiveHourPct": 41.0,
+        "fiveResetsAt": "2026-11-30T12:25:48.335Z",
+        "weekPct": 12.0,
+        "weekResetsAt": "2026-12-03T05:05:48.335Z"
+      }
     },
     {
+      "alphaCostUsd": null,
       "createdAt": "2026-11-29T21:05:31.138Z",
       "goal": "Sniff test of the whole demo-shop repo before shipping (test run): code angle bugs, user flow order-total on http://127.0.0.1:4791, and the project's own checks. Topic: sniff-probe. Reports in docs/release/sniff-probe/.",
       "id": "20261129-2105-sniff-test-of-the-whole",
@@ -826,9 +884,18 @@
       "needsYou": 0,
       "packCostUsd": 2.3838196,
       "packs": 3,
-      "state": "stopped"
+      "project": "/demo/projects/demo-shop",
+      "state": "stopped",
+      "usage": {
+        "at": "2026-11-29T21:29:03.611Z",
+        "fiveHourPct": 29.0,
+        "fiveResetsAt": "2026-11-30T00:10:00.000Z",
+        "weekPct": 4.0,
+        "weekResetsAt": null
+      }
     },
     {
+      "alphaCostUsd": null,
       "createdAt": "2026-11-29T19:51:52.047Z",
       "goal": "Test run: two tiny research packs about the sandbox folder demo-shop (no web). Pack files counts the files in src/, pack tests counts the files in test/.",
       "id": "20261129-1951-test-run-two-tiny-resear",
@@ -837,9 +904,18 @@
       "needsYou": 0,
       "packCostUsd": 1.2992772000000001,
       "packs": 3,
-      "state": "stopped"
+      "project": "/demo/projects/demo-shop",
+      "state": "stopped",
+      "usage": {
+        "at": "2026-11-29T19:57:47.092Z",
+        "fiveHourPct": 10.0,
+        "fiveResetsAt": "2026-11-30T00:10:00.000Z",
+        "weekPct": 1.0,
+        "weekResetsAt": null
+      }
     },
     {
+      "alphaCostUsd": 0.31,
       "createdAt": "2026-11-28T22:34:30.923Z",
       "goal": "Add a small text utils library (slug, title, anchor) to this Node repo",
       "id": "20261128-2234-add-a-small-text-utils-l",
@@ -848,7 +924,15 @@
       "needsYou": 0,
       "packCostUsd": 0.7883855,
       "packs": 2,
-      "state": "ended"
+      "project": "/demo/projects/demo-shop",
+      "state": "ended",
+      "usage": {
+        "at": "2026-11-28T22:38:10.395Z",
+        "fiveHourPct": 20.0,
+        "fiveResetsAt": "2026-11-29T02:00:00.000Z",
+        "weekPct": 60.0,
+        "weekResetsAt": null
+      }
     }
   ]
 }

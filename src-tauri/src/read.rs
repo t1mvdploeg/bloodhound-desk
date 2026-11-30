@@ -15,6 +15,12 @@ pub fn data_root() -> PathBuf {
     home_dir().unwrap_or_default().join(".claude").join("bloodhound")
 }
 
+/// Where the plugin keeps `stop-request.json` and `kennel.json`. Ignores `BLOODHOUND_HOME` on purpose:
+/// the plugin's own root only knows `USERPROFILE`/`HOME`.
+pub fn plugin_root() -> PathBuf {
+    home_dir().unwrap_or_default().join(".claude").join("bloodhound")
+}
+
 pub fn home_dir() -> Option<PathBuf> {
     std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME")).map(PathBuf::from)
 }
@@ -47,6 +53,38 @@ pub fn now_ms() -> i64 {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_millis() as i64)
         .unwrap_or(0)
+}
+
+/// Epoch ms -> `2026-11-29T21:05:31.138Z`.
+pub fn iso(ms: i64) -> String {
+    let z = ms.div_euclid(86_400_000) + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let y = yoe + era * 400 + i64::from(m <= 2);
+    let t = ms.rem_euclid(86_400_000);
+    format!("{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}.{:03}Z", t / 3_600_000, t / 60_000 % 60, t / 1000 % 60, t % 1000)
+}
+
+/// The last `cap` bytes of a file, from the start of a whole line (a cut line or multi-byte character is dropped).
+fn read_tail(p: &Path, cap: u64) -> Option<String> {
+    use std::io::{Read, Seek, SeekFrom};
+    let mut file = fs::File::open(p).ok()?;
+    let len = file.metadata().ok()?.len();
+    let cut = len > cap;
+    if cut {
+        file.seek(SeekFrom::Start(len - cap)).ok()?;
+    }
+    let mut buf = Vec::new();
+    file.take(cap).read_to_end(&mut buf).ok()?;
+    if cut {
+        buf.drain(..buf.iter().position(|&b| b == b'\n').map_or(buf.len(), |i| i + 1));
+    }
+    Some(String::from_utf8_lossy(&buf).into_owned())
 }
 
 /// `^[0-9A-Za-z][0-9A-Za-z._-]*$`
@@ -119,6 +157,7 @@ struct Loaded {
     packs: Vec<(String, Value)>,
     log: Vec<LogLine>,
     live: bool,
+    current: bool,
 }
 
 fn load(root: &Path, id: &str, now: i64, current: &str) -> Loaded {
@@ -140,11 +179,13 @@ fn load(root: &Path, id: &str, now: i64, current: &str) -> Loaded {
         .collect();
     packs.sort_by(|a, b| a.0.cmp(&b.0));
     let names: Vec<String> = packs.iter().map(|(n, _)| n.clone()).collect();
-    let log = parse_log(&read_capped(&dir.join("log.md"), MAX_TEXT).unwrap_or_default(), &names);
+    let log_text = read_tail(&dir.join("log.md"), MAX_TEXT); // reads the whole file when it is small, so a growing log never reads as empty
+    let log = parse_log(&log_text.unwrap_or_default(), &names);
     let alive_ms = limit(run.as_ref().and_then(|r| r.get("limits")), "aliveMs", (90_000.0, 3_600_000.0), 180_000.0, false) as i64;
     let beat = alpha.as_ref().and_then(|a| s(a, "heartbeat")).and_then(|h| parse_iso(&h));
-    let live = current.trim() == id && beat.is_some_and(|b| now - b < alive_ms);
-    Loaded { id: id.to_string(), dir, run, alpha, packs, log, live }
+    let is_current = current.trim() == id;
+    let live = is_current && beat.is_some_and(|b| now - b < alive_ms);
+    Loaded { id: id.to_string(), dir, run, alpha, packs, log, live, current: is_current }
 }
 
 pub fn parse_log(text: &str, packs: &[String]) -> Vec<LogLine> {
@@ -220,7 +261,7 @@ fn pack_base(v: &Value, stem: &str, l: &Loaded, now: i64) -> Pack {
         last_step: s(v, "lastStep"),
         question,
         last_from_alpha: s(v, "lastFromAlpha"),
-        cost_usd: f(&cost, "usd").unwrap_or(0.0),
+        cost_usd: f(&cost, "usd").unwrap_or(0.0) + f(&cost, "before").unwrap_or(0.0),
         pups: u(&cost, "pups"),
         pups_running: u(&cost, "running"),
         updated_at: s(v, "updatedAt"),
@@ -232,6 +273,30 @@ fn pack_base(v: &Value, stem: &str, l: &Loaded, now: i64) -> Pack {
         screens: vec![],
         needs: need,
     }
+}
+
+/// The newest usage measurement of the alpha or a pack; the reset times always come from the alpha.
+fn usage_of(l: &Loaded) -> Option<Usage> {
+    let au = l.alpha.as_ref().and_then(|a| a.get("usage"));
+    let beat = l.alpha.as_ref().and_then(|a| s(a, "heartbeat")).filter(|h| !h.starts_with("1970-01-01"));
+    let alpha_at = au.and_then(|u| s(u, "at")).or(beat);
+    let cands = std::iter::once((alpha_at, au)).chain(l.packs.iter().map(|(_, p)| (p.get("usage").and_then(|u| s(u, "at")), p.get("usage"))));
+    let mut best: Option<(i64, String, &Value)> = None;
+    for (at, u) in cands {
+        let (Some(at), Some(u)) = (at, u) else { continue };
+        let Some(t) = parse_iso(&at) else { continue };
+        if best.as_ref().is_none_or(|b| t > b.0) {
+            best = Some((t, at, u));
+        }
+    }
+    let (_, at, u) = best?;
+    Some(Usage {
+        five_hour_pct: f(u, "fiveHour"),
+        week_pct: f(u, "week"),
+        at: Some(at),
+        five_resets_at: au.and_then(|a| s(a, "fiveResetsAt").or_else(|| s(a, "resetsAt"))),
+        week_resets_at: au.and_then(|a| s(a, "weekResetsAt")),
+    })
 }
 
 fn summary(l: &Loaded, now: i64) -> RunSummary {
@@ -269,6 +334,9 @@ fn summary(l: &Loaded, now: i64) -> RunSummary {
         kind,
         packs: packs.len() as u32,
         pack_cost_usd: packs.iter().map(|p| p.cost_usd).sum(),
+        alpha_cost_usd: l.alpha.as_ref().and_then(|a| a.get("cost")).filter(|c| c.is_object()).and_then(|c| Some(f(c, "usd")? + f(c, "before").unwrap_or(0.0))), // no usd reading yet: not recorded, like the plugin's costTotal
+        project: packs.iter().find_map(|p| p.cwd.as_deref()).map(project_dir),
+        usage: usage_of(l),
         needs_you: packs.iter().filter(|p| p.needs.is_some()).count() as u32,
     }
 }
@@ -405,9 +473,51 @@ fn full_pack(v: &Value, stem: &str, l: &Loaded, now: i64) -> Pack {
     p
 }
 
+/// `overview.md` in the report folder of the first pack whose cwd and report pass the path checks.
+fn overview_of(l: &Loaded) -> Option<String> {
+    l.packs.iter().find_map(|(_, v)| {
+        let (cwd, report) = (s(v, "cwd")?, s(v, "report")?);
+        if !(local_path(Path::new(&cwd)) && report_ok(&report) && no_links(Path::new(&cwd), Path::new(&report))) {
+            return None;
+        }
+        let p = Path::new(&cwd).join(&report).parent()?.join("overview.md");
+        // Plain file only, and no `.tmp` fallback: the pack's folder is not the plugin's.
+        if !fs::symlink_metadata(&p).is_ok_and(|m| m.file_type().is_file()) {
+            return None;
+        }
+        read_capped(&p, MAX_TEXT)
+    })
+}
+
+/// The desk's pending stop request for this run, if `stop-request.json` names it. No `.tmp` fallback (see `read_json`):
+/// a leftover `.tmp` is a request the plugin never saw.
+pub fn stop_asked_at(plugin_root: &Path, id: &str) -> Option<String> {
+    let v: Value = serde_json::from_str(read_capped(&plugin_root.join("stop-request.json"), MAX_TEXT)?.trim_start_matches('\u{feff}')).ok()?;
+    if !v.is_object() || s(&v, "run").as_deref() != Some(id) {
+        return None;
+    }
+    s(&v, "at").filter(|at| parse_iso(at).is_some())
+}
+
+/// `kennel.json` like the plugin's `cleanLimits`: out of bounds or missing is None (the default) for the counts.
+pub fn kennel_in(plugin_root: &Path) -> Kennel {
+    let v = read_json(&plugin_root.join("kennel.json")).unwrap_or(Value::Null);
+    let l = v.get("limits");
+    let count = |l: Option<&Value>, k: &str, hi: f64| Some(limit(l, k, (1.0, hi), f64::NAN, true)).filter(|x| !x.is_nan()).map(|x| x as u32);
+    let pct = |k: &str, d: f64| limit(l, k, (10.0, 100.0), d, false);
+    Kennel {
+        max_pack: count(l, "maxPack", 12.0),
+        max_pups: count(l, "maxPups", 16.0),
+        max_heavy: count(Some(&v), "maxHeavy", 12.0),
+        no_new_at: pct("noNewAt", 85.0),
+        pause5h_at: pct("pause5hAt", 95.0),
+        pause_week_at: pct("pauseWeekAt", 98.0),
+    }
+}
+
 pub fn get_run_in(root: &Path, id: &str, now: i64) -> Result<RunDetail, String> {
     if !valid_id(id) || !root.join("runs").join(id).is_dir() {
-        return Err(format!("No run called '{id}'."));
+        return Err(format!("No hunt called '{id}'."));
     }
     let l = load(root, id, now, &current_run(root));
     let text = |n: &str| read_capped(&l.dir.join(n), MAX_TEXT);
@@ -436,16 +546,19 @@ pub fn get_run_in(root: &Path, id: &str, now: i64) -> Result<RunDetail, String> 
         report: text("report.md").or_else(|| text("rapport.md")),
         followup: text("followup.md"),
         folder: slash(&l.dir),
+        current: l.current,
+        stop_asked_at: None,
+        overview: overview_of(&l),
     })
 }
 
 pub fn read_image_in(root: &Path, run_id: &str, pack: &str, path: &str, now: i64) -> Result<String, String> {
     if !valid_id(run_id) || !root.join("runs").join(run_id).is_dir() {
-        return Err(format!("No run called '{run_id}'."));
+        return Err(format!("No hunt called '{run_id}'."));
     }
     // Only the asked pack is built, not the whole run.
     let l = load(root, run_id, now, &current_run(root));
-    let (stem, v) = l.packs.iter().find(|(n, v)| s(v, "name").as_deref().unwrap_or(n) == pack).ok_or_else(|| format!("No pack called '{pack}' in this run."))?;
+    let (stem, v) = l.packs.iter().find(|(n, v)| s(v, "name").as_deref().unwrap_or(n) == pack).ok_or_else(|| format!("No pack called '{pack}' in this hunt."))?;
     let p = full_pack(v, stem, &l, now);
     if !p.screens.iter().any(|x| x == path) {
         return Err("That image is not one of this pack's screens.".into());
@@ -491,20 +604,6 @@ pub mod testfix {
     //! Copies `fixtures/` to a temp folder and fills in `${FIXTURE}` and `${NOW[+-]nM|S}`.
     use super::*;
 
-    fn civil(ms: i64) -> String {
-        let z = ms.div_euclid(86_400_000) + 719_468;
-        let era = z.div_euclid(146_097);
-        let doe = z - era * 146_097;
-        let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146_096) / 365;
-        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-        let mp = (5 * doy + 2) / 153;
-        let d = doy - (153 * mp + 2) / 5 + 1;
-        let m = if mp < 10 { mp + 3 } else { mp - 9 };
-        let y = yoe + era * 400 + i64::from(m <= 2);
-        let t = ms.rem_euclid(86_400_000);
-        format!("{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}.{:03}Z", t / 3_600_000, t / 60_000 % 60, t / 1000 % 60, t % 1000)
-    }
-
     fn fill(text: &str, base: &str, now: i64) -> String {
         let mut text = text.replace("${FIXTURE}", base);
         while let Some(i) = text.find("${NOW") {
@@ -517,7 +616,7 @@ pub mod testfix {
                 let unit = if spec.ends_with('M') { 60_000 } else { 1000 };
                 if spec.starts_with('-') { -n * unit } else { n * unit }
             };
-            text.replace_range(i..=j, &civil(now + delta));
+            text.replace_range(i..=j, &iso(now + delta));
         }
         text
     }
@@ -723,6 +822,24 @@ mod tests {
     }
 
     #[test]
+    fn files_and_folders_vanishing_mid_read_do_not_panic() {
+        // The watcher thread reads every live hunt every 5 s while the alpha cleans up: nothing may unwind.
+        let (root, _) = materialize("vanish");
+        let id = "20261129-2105-sniff-test-of-the-whole";
+        let run = root.join("runs").join(id);
+        let _ = fs::remove_file(run.join("pack").join("bugs.json"));
+        let _ = get_run_in(&root, id, now_ms());
+        let _ = fs::remove_file(run.join("log.md"));
+        let _ = fs::remove_file(root.join("current"));
+        let _ = list_runs_in(&root, now_ms());
+        fs::remove_dir_all(&run).unwrap();
+        assert!(get_run_in(&root, id, now_ms()).is_err());
+        let _ = list_runs_in(&root, now_ms());
+        fs::remove_dir_all(root.join("runs")).unwrap();
+        assert!(list_runs_in(&root, now_ms()).is_empty());
+    }
+
+    #[test]
     fn stopped_only_if_stop_is_the_last_start_or_stop() {
         let (root, _) = materialize("stop");
         let id = "20261129-2105-sniff-test-of-the-whole";
@@ -762,6 +879,121 @@ mod tests {
         assert_eq!(needs("working", 0, None, Some(0), 40 * 60_000, 30.0).unwrap().what, "silent 40 min");
         assert!(needs("review", 0, None, Some(0), 40 * 60_000, 30.0).is_none());
         assert_eq!(needs("waiting", 0, Some("why?"), Some(0), 0, 30.0).unwrap().kind, NeedKind::Question);
+    }
+
+    const LIVE: &str = "20261130-0900-add-dark-mode-to-the-settings";
+    const SNIFF: &str = "20261129-2105-sniff-test-of-the-whole";
+
+    #[test]
+    fn costs_project_and_old_runs() {
+        let (root, _) = materialize("costs");
+        let runs = list_runs_in(&root, now_ms());
+        let live = runs.iter().find(|r| r.id == LIVE).unwrap();
+        assert!((live.alpha_cost_usd.unwrap() - 0.23).abs() < 0.001);
+        // theme: 0.91 + 0.1 before, plus the other packs
+        let packs_only = get_run_in(&root, LIVE, now_ms()).unwrap().packs.iter().map(|p| p.cost_usd).sum::<f64>();
+        assert!((live.pack_cost_usd - packs_only).abs() < 1e-9);
+        let theme = get_run_in(&root, LIVE, now_ms()).unwrap().packs.into_iter().find(|p| p.name == "theme").unwrap();
+        assert!((theme.cost_usd - 1.01).abs() < 0.001);
+        assert!(live.project.as_deref().unwrap().ends_with("demo-shop"));
+        let sniff = runs.iter().find(|r| r.id == SNIFF).unwrap();
+        assert_eq!(sniff.alpha_cost_usd, None);
+        assert!((sniff.pack_cost_usd - 2.384).abs() < 0.01);
+        let text_utils = runs.iter().find(|r| r.id.contains("text-utils")).unwrap();
+        assert!((text_utils.alpha_cost_usd.unwrap() - 0.31).abs() < 0.001);
+    }
+
+    #[test]
+    fn usage_is_the_newest_measurement() {
+        let (root, _) = materialize("usage");
+        let now = now_ms();
+        let u = get_run_in(&root, LIVE, now).unwrap().summary.usage.unwrap();
+        let alpha: Value = read_json(&root.join("runs").join(LIVE).join("alpha.json")).unwrap();
+        assert_eq!(u.at, s(&alpha["usage"], "at"));
+        assert_eq!(u.five_hour_pct, Some(41.0));
+        assert!(u.five_resets_at.is_some() && u.week_resets_at.is_some());
+        let old = get_run_in(&root, SNIFF, now).unwrap().summary.usage.unwrap();
+        assert_eq!(old.at.as_deref(), Some("2026-11-29T21:29:03.611Z"));
+        assert_eq!(old.five_hour_pct, Some(29.0));
+        assert_eq!(old.five_resets_at.as_deref(), Some("2026-11-30T00:10:00.000Z"));
+        // a pack measured later wins, the reset times stay the alpha's
+        let pf = root.join("runs").join(LIVE).join("pack").join("store.json");
+        let mut p: Value = read_json(&pf).unwrap();
+        p["usage"] = serde_json::json!({"fiveHour": 50, "week": 13, "at": iso(now)});
+        fs::write(&pf, p.to_string()).unwrap();
+        let u2 = get_run_in(&root, LIVE, now).unwrap().summary.usage.unwrap();
+        assert_eq!(u2.five_hour_pct, Some(50.0));
+        assert_eq!(u2.five_resets_at, u.five_resets_at);
+    }
+
+    #[test]
+    fn log_tail_starts_at_a_whole_line() {
+        let dir = std::env::temp_dir().join(format!("bhdesk-tail-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let f = dir.join("log.md");
+        let lines: String = (0..40).map(|i| format!("2026-11-30T10:00:{:02}.000Z alpha: \u{142}\u{142}\u{142} n{i}\n", i % 60)).collect();
+        fs::write(&f, &lines).unwrap();
+        // every cap, so the cut falls inside a multi-byte character for some of them
+        for cap in 100..140 {
+            let t = read_tail(&f, cap).unwrap();
+            assert!(t.starts_with('2') && !t.contains('\u{fffd}'), "cap {cap}: {t:?}");
+            assert!(t.trim_end().ends_with("n39"));
+        }
+        let (root, _) = materialize("bigtail");
+        let big: String = (0..140_000).map(|i| format!("2026-11-30T10:00:00.000Z alpha: \u{142}\u{142}\u{142} n{i}\n")).collect();
+        assert!(big.len() as u64 > MAX_TEXT);
+        fs::write(root.join("runs").join(SNIFF).join("log.md"), big).unwrap();
+        let d = get_run_in(&root, SNIFF, now_ms()).unwrap();
+        assert_eq!(d.log.last().unwrap().text, "\u{142}\u{142}\u{142} n139999");
+    }
+
+    #[test]
+    fn stopped_by_the_desk_reads_as_stopped() {
+        let (root, _) = materialize("deskstop");
+        let log = root.join("runs").join(SNIFF).join("log.md");
+        let old = fs::read_to_string(&log).unwrap();
+        fs::write(&log, format!("{old}\n2026-11-30T10:00:00.000Z resumed\n2026-11-30T11:00:00.000Z run stopped (asked from bloodhound-desk)\n")).unwrap();
+        assert_eq!(get_run_in(&root, SNIFF, now_ms()).unwrap().summary.state, RunState::Stopped);
+    }
+
+    #[test]
+    fn stop_request_only_counts_for_its_run() {
+        let dir = std::env::temp_dir().join(format!("bhdesk-stopreq-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let f = dir.join("stop-request.json");
+        assert_eq!(stop_asked_at(&dir, "r1"), None);
+        for bad in ["", "garbage", r#"{"run":"other","at":"2026-11-30T10:00:00.000Z"}"#, r#"{"run":"r1","at":"not a time"}"#, r#"["r1"]"#] {
+            fs::write(&f, bad).unwrap();
+            assert_eq!(stop_asked_at(&dir, "r1"), None, "{bad}");
+        }
+        fs::write(&f, r#"{"run":"r1","at":"2026-11-30T10:00:00.000Z","by":"bloodhound-desk"}"#).unwrap();
+        assert_eq!(stop_asked_at(&dir, "r1").as_deref(), Some("2026-11-30T10:00:00.000Z"));
+        // a leftover .tmp is not a request
+        fs::remove_file(&f).unwrap();
+        fs::write(dir.join("stop-request.json.tmp"), r#"{"run":"r1","at":"2026-11-30T10:00:00.000Z"}"#).unwrap();
+        assert_eq!(stop_asked_at(&dir, "r1"), None);
+    }
+
+    #[test]
+    fn kennel_reads_bounds_and_defaults() {
+        let dir = std::env::temp_dir().join(format!("bhdesk-kennel-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let d = kennel_in(&dir);
+        assert_eq!((d.max_pack, d.max_pups, d.max_heavy, d.no_new_at, d.pause5h_at, d.pause_week_at), (None, None, None, 85.0, 95.0, 98.0));
+        fs::write(dir.join("kennel.json"), r#"{"limits":{"maxPack":6,"maxPups":99,"noNewAt":80},"maxHeavy":1.5}"#).unwrap();
+        let k = kennel_in(&dir);
+        assert_eq!((k.max_pack, k.max_pups, k.max_heavy, k.no_new_at), (Some(6), None, None, 80.0));
+    }
+
+    #[test]
+    fn sniff_overview_and_current() {
+        let (root, _) = materialize("overview");
+        let sniff = get_run_in(&root, SNIFF, now_ms()).unwrap();
+        assert!(sniff.overview.as_deref().unwrap().starts_with("Not ready:"));
+        assert!(!sniff.current && sniff.stop_asked_at.is_none());
+        assert!(get_run_in(&root, LIVE, now_ms()).unwrap().current);
     }
 
     /// Reads the real data root of this machine (BLOODHOUND_HOME or ~/.claude/bloodhound).

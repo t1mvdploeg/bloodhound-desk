@@ -1,0 +1,20 @@
+/* The Costs view. */
+.costs { --packs: #4a4a4f; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .costs { --packs: #c8c4bd; } }
+:root[data-theme="light"] .costs { --packs: #c8c4bd; }
+.costs .lede { margin: 6px 0 0; color: var(--text2); font-size: 14px; max-width: 64ch; }
+.costs .chart { position: relative; height: 150px; margin: 32px 0 0 32px; }
+.costs .grid { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.costs .grid div { border-top: 1px solid var(--line); position: relative; }
+.costs .grid div:last-child { border-top-color: var(--ctl); }
+.costs .grid span { position: absolute; right: calc(100% + 8px); top: -8px; font: 11px var(--mono); color: var(--meta); }
+.costs .cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; }
+.costs .col { display: flex; flex-direction: column-reverse; justify-content: flex-start; }
+.costs .col i { display: block; }
+.costs .col i.packs { background: var(--packs); }
+.costs .col i.alpha { background: var(--meta); }
+.costs .col.today i.packs { background: var(--ink); }
+.costs .col.today i.alpha { background: var(--ink); opacity: .55; }
+.costs .days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; margin: 6px 0 0 32px; font: 11px var(--mono); color: var(--meta); text-align: center; }
+.costs .days .t { color: var(--ink); }
+.costs .note { margin-top: 12px; color: var(--meta); font-size: 12.5px; }

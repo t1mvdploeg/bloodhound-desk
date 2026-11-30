@@ -4,7 +4,8 @@ import { pickApi } from './api'
 import { startApp } from './app'
 import { playIntro } from './intro'
 
-startApp(document.getElementById('app')!, pickApi())
-void playIntro(document.body)
+const api = pickApi()
+startApp(document.getElementById('app')!, api)
+void playIntro(document.body, api.listRuns().then((r) => ({ total: r.length, live: r.filter((x) => x.state === 'live').length })))
 // The window starts hidden (tauri.conf.json) so no white frame shows before the page paints.
 if ('__TAURI_INTERNALS__' in window) requestAnimationFrame(() => void getCurrentWindow().show())

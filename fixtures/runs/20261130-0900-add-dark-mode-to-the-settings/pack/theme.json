@@ -18,5 +18,5 @@
   "lastProgressAt": "${NOW-40M}",
   "rejections": 0,
   "model": "sonnet",
-  "cost": { "usd": 0.91, "pups": 2, "running": 2, "models": ["claude-sonnet-5-5"] }
+  "cost": { "usd": 0.91, "pups": 2, "running": 2, "models": ["claude-sonnet-5-5"], "before": 0.1, "session": null }
 }

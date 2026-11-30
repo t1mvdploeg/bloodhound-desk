@@ -1,11 +1,17 @@
-import type { Api, LogLine, Pack, RunDetail } from '../types'
+import type { Api, Kennel, LogLine, Pack, RunDetail, RunSummary } from '../types'
 
-/** What a view gets from the app: the api, a runner for buttons (toasts on error), and a cached image loader. */
+/** What a view gets from the app: the api, toasts and a confirm dialog, a runner for buttons, a cached image loader and the kennel. */
 export interface Ctx {
   api: Api
   /** Runs a button's action; toasts `done` or the error. Resolves true on success. */
   act: (done: string, fn: () => Promise<void>) => Promise<boolean>
   image: (runId: string, pack: string, path: string) => Promise<string>
+  toast(text: string, tone: 'ok' | 'bad' | 'info', action?: { label: string; run: () => void }): void
+  /** A modal question; Esc or Cancel resolves false. */
+  confirm(text: string, ok: string): Promise<boolean>
+  /** Caps and limit thresholds, read once at start; null when they could not be read. */
+  kennel: Kennel | null
+  kennelChanged(k: Kennel): void
 }
 
 // ---------- formatters (pure; tested in tests/format.test.ts) ----------
@@ -24,6 +30,9 @@ export function detailKey(d: RunDetail): string {
 
 /** The project folder of a pack's cwd: without a `.claude/worktrees/<name>` suffix. */
 export const projectRoot = (cwd: string) => cwd.replace(/[\\/]\.claude[\\/]worktrees[\\/].*$/, '')
+
+/** What a hunt cost: the packs plus the alpha when the plugin recorded it. */
+export const totalCost = (r: RunSummary) => r.packCostUsd + (r.alphaCostUsd ?? 0)
 
 export const money = (usd: number) => '$' + (Number.isFinite(usd) ? usd : 0).toFixed(2)
 
@@ -143,7 +152,7 @@ export function severityCounts(p: Pack): string {
 // ---------- DOM helpers ----------
 
 type Attrs = Record<string, string | number | boolean | null | undefined | ((e: Event) => void)>
-type Kid = Node | string | null | undefined | false
+export type Kid = Node | string | null | undefined | false
 
 /** Creates an element; strings become text nodes, never HTML. */
 export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs | string | null = null, ...kids: (Kid | Kid[])[]): HTMLElementTagNameMap[K] {
@@ -231,7 +240,7 @@ export function timeline(d: RunDetail, now = Date.now()): HTMLElement | null {
   }
   // a pack that is still open runs on to now
   if (live) for (const p of d.packs) if (p.status !== 'approved') lanes.get(p.name)!.last = t1
-  const ticks = Array.from({ length: 5 }, (_, i) => h('span', null, clock(new Date(t0 + (len * i) / 4).toISOString())))
+  const ticks = Array.from({ length: 5 }, (_, i) => h('span', null, clock(new Date(t0 + (len * i) / 4).toISOString(), len < 20 * 60_000)))
   const legend = [['ok', 'approved'], ['bad', 'rejected'], ['ask', 'question'], ['al', 'alpha'], ['step', 'pack step']] as const
   return h('div', { class: 'tl', 'aria-hidden': 'true' }, // decoration: the log below says the same
     [...lanes].map(([name, ln]) => h('div', 'lane', h('span', { class: `n ${name === 'alpha' ? 'a' : ''}`, title: name }, name),
@@ -263,4 +272,55 @@ export function packCard(p: Pack, totalCost: number, opts: { onAttach?: () => vo
     p.rejections ? h('div', 'rej', `rejected ${p.rejections}×`) : null,
     opts.onAttach ? h('div', 'acts', button('Attach', opts.onAttach, 'btn sm'), p.sessionId ? h('code', 'sid', p.sessionId.slice(0, 8)) : null) : null,
   )
+}
+
+// ---------- shared sections of the live view and the report ----------
+
+/** Numbers the sections that are actually shown: 01, 02, … */
+export function numberer() {
+  let n = 0
+  return (title: string, aside: string | null, ...body: (Node | null)[]) => section(String(++n).padStart(2, '0'), title, aside, ...body)
+}
+
+/** The project folder name, from the first pack's cwd without a worktree suffix. */
+export function project(d: RunDetail): string | null {
+  const cwd = d.packs.find(p => p.cwd)?.cwd
+  return cwd ? projectRoot(cwd).split(/[\\/]/).filter(Boolean).pop() ?? null : null
+}
+
+export function models(d: RunDetail): string {
+  return [...new Set(d.packs.map(p => modelName(p.model)).filter(Boolean))].join(', ')
+}
+
+export function trailSection(sec: ReturnType<typeof numberer>, d: RunDetail, live: boolean): HTMLElement | null {
+  if (!d.log.length) return null
+  const sp = span(d)
+  const tl = timeline(d)
+  const log = h('details', { 'data-key': 'log', open: live ? true : null },
+    h('summary', null, `log.md · ${d.log.length} line${d.log.length === 1 ? '' : 's'}${live ? ' · newest first' : ''}`),
+    logList(d.log, live))
+  return sec(live ? 'Trail so far' : 'Timeline', sp ? `${clock(new Date(sp[0]).toISOString())} – ${live ? 'now' : clock(new Date(sp[1]).toISOString())}` : null, tl, log)
+}
+
+export function briefSection(sec: ReturnType<typeof numberer>, d: RunDetail): HTMLElement | null {
+  if (!d.mandate && !d.decisions.length && !d.criteria.length) return null
+  const box = (title: string, items: string[], cls = '') => items.length ? h('div', `box ${cls}`, h('h3', null, title), h('ol', null, items.map(i => h('li', null, i)))) : null
+  return sec('Brief', 'set at intake',
+    d.mandate ? h('p', 'asked', h('b', null, 'Mandate'), d.mandate) : null,
+    d.decisions.length || d.criteria.length ? h('div', 'two', box('Decisions', d.decisions), box('Done when', d.criteria)) : null)
+}
+
+/** The head of a hunt (2A `.head`): id in mono, buttons on the right, the goal, then a state line with `·` between its parts. */
+export function runHead(d: RunDetail, acts: (Node | null)[], state: (Node | string | null)[]): HTMLElement {
+  const parts = state.filter((x): x is Node | string => x != null && x !== '')
+  return h('header', 'head',
+    h('div', 'rid', d.summary.id),
+    h('div', 'acts', acts),
+    h('h1', null, d.summary.goal),
+    parts.length ? h('div', 'state', parts.flatMap((x, i) => i ? [h('span', { class: 'sep', 'aria-hidden': 'true' }, '·'), x] : [x])) : null)
+}
+
+/** One figure of a `.figs` row (2A): a mono value over a small label. */
+export function fig(value: Kid | Kid[], label: string): HTMLElement {
+  return h('div', 'fig', h('div', 'n', value), h('div', 'l', label))
 }

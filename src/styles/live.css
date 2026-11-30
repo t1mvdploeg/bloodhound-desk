@@ -1,0 +1,21 @@
+/* The live hunt view (2A). Head, figures, sections and tables come from tokens.css. */
+.live .head .state .live { color: var(--ink); font-weight: 500; }
+.live .head .state .live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); margin-right: 7px; vertical-align: 1px; }
+.live .btn:disabled { color: var(--meta); cursor: default; }
+.live .notice { margin: 16px 0 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--ink); }
+.live .notice[hidden] { display: none; }
+.live .fig .n .u { font-size: 12px; color: var(--meta); }
+.live h2 .no { display: none; }
+.live h2 .urgent { font-size: 13px; font-weight: 500; color: var(--red); }
+
+.live div.ask { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.live div.ask:last-child { border-bottom: 1px solid var(--line); }
+.live div.ask .who { font: 500 13px var(--mono); overflow-wrap: anywhere; }
+.live div.ask .q { font-size: 15.5px; font-weight: 500; line-height: 1.35; }
+.live div.ask .hint { font-family: var(--sans); font-size: 13px; color: var(--text2); margin-top: 3px; }
+.live div.ask .hint b { color: var(--red); font-weight: 500; }
+
+.live .calm { margin: 28px 0 0; color: var(--text2); font-size: 14px; }
+.live td .id { font-family: var(--mono); color: var(--ink); }
+.live td .hot { color: var(--red); }
+.live td { white-space: nowrap; }
