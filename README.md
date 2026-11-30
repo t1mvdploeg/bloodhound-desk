@@ -30,7 +30,7 @@ claude plugin marketplace add t1mvdploeg/bloodhound
 claude plugin install bloodhound@bloodhound
 ```
 
-For the app you need Node 22+, Rust (stable) and, on Windows, Windows Terminal. The buttons run PowerShell 7 (`pwsh`) when it is installed, else Windows PowerShell.
+For the app you need Node 22+, Rust (stable) and a terminal: on Windows, Windows Terminal (the buttons run PowerShell 7 (`pwsh`) when it is installed, else Windows PowerShell); on macOS, Terminal.app (the buttons open it through `osascript`, and Finder for folders and files).
 
 ```sh
 npm install
@@ -107,9 +107,32 @@ It never writes inside `runs/`. It writes three things only, always to a `.tmp` 
 ## What it does not do
 
 - It does not approve, message or kill packs. A stop is a request to the alpha, which cleans up behind bloodhound's gates.
-- The buttons only work on Windows for now. Viewing works everywhere Tauri runs.
-- There is no installer yet. Run it with `npm run tauri dev`.
+- The buttons only work on Windows and macOS for now. Viewing works everywhere Tauri runs.
 - Notifications may look different (or be missing) in `tauri dev` than in a built app.
+
+## Install
+
+There is no signed installer. Build one yourself:
+
+```sh
+npm install
+npx tauri build --bundles nsis   # Windows: the installer is in src-tauri/target/release/bundle/nsis/
+```
+
+### Install on a Mac
+
+```sh
+npm install
+npx tauri build
+```
+
+The app is in `src-tauri/target/release/bundle/macos/`. It is not signed, so the first time, right-click it and choose Open, or clear the quarantine flag once:
+
+```sh
+xattr -dr com.apple.quarantine "/Applications/Bloodhound Desk.app"
+```
+
+Closing the window hides the app in the menu bar; click its Dock icon or the menu bar icon to bring it back.
 
 ## Fonts
 

@@ -13,10 +13,13 @@ const MODES: { mode: StartMode; hint: string; goal: string }[] = [
 /** The goal as Rust passes it on (launch.rs start_command): one line, no ASCII `"`, no trailing backslash. */
 export const cleanGoal = (g: string) => g.trim().replace(/\s*[\r\n]+\s*/g, ' ').replace(/"/g, '”').replace(/\\+$/, '').trimEnd()
 
-/** The command line the terminal will run, as PowerShell single-quoted text (launch.rs ps_quote). */
-export function previewCommand(mode: string, goal: string): string {
+const isMac = () => typeof navigator !== 'undefined' && /Mac/.test(navigator.userAgent)
+
+/** The command line the terminal will run: sh single-quoted on a Mac (launch.rs sh_quote), else PowerShell (ps_quote). */
+export function previewCommand(mode: string, goal: string, mac = isMac()): string {
   const g = cleanGoal(goal)
-  return `claude '${`/bloodhound:${mode}${g ? ' ' + g : ' …'}`.replace(/['‘’‚‛]/g, "''")}'`
+  const text = `/bloodhound:${mode}${g ? ' ' + g : ' …'}`
+  return `claude '${mac ? text.replace(/'/g, "'\\''") : text.replace(/['‘’‚‛]/g, "''")}'`
 }
 
 /** The New hunt dialog. Opens a terminal with `claude '/bloodhound:<mode> <goal>'` in the chosen folder. */

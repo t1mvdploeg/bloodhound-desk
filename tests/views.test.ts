@@ -28,9 +28,11 @@ describe('views', () => {
   })
 
   it('preview matches what Rust runs', () => {
-    expect(previewCommand('alpha', 'Add dark mode')).toBe("claude '/bloodhound:alpha Add dark mode'")
-    expect(previewCommand('alpha', '')).toBe("claude '/bloodhound:alpha \u2026'")
-    expect(previewCommand('fetch', 'what\'s "new"\nin \u2018x\u2019 \\')).toBe("claude '/bloodhound:fetch what''s \u201Dnew\u201D in ''x'''")
+    expect(previewCommand('sniff', "it's", true)).toBe("claude '/bloodhound:sniff it'\\''s'")
+    expect(previewCommand('sniff', "it's", false)).toBe("claude '/bloodhound:sniff it''s'")
+    expect(previewCommand('alpha', 'Add dark mode', false)).toBe("claude '/bloodhound:alpha Add dark mode'")
+    expect(previewCommand('alpha', '', false)).toBe("claude '/bloodhound:alpha \u2026'")
+    expect(previewCommand('fetch', 'what\'s "new"\nin \u2018x\u2019 \\', false)).toBe("claude '/bloodhound:fetch what''s \u201Dnew\u201D in ''x'''")
     expect(cleanGoal('a "b" ' + BS)).toBe('a ' + String.fromCharCode(0x201D) + 'b' + String.fromCharCode(0x201D))
   })
 

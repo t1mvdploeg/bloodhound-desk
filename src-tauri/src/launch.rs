@@ -1,5 +1,6 @@
-//! Buttons that open a terminal or Explorer. Nothing here is a shell string: arguments are always a list,
-//! and the PowerShell text goes through `-EncodedCommand`. Only `launch_terminal` and `open_explorer` spawn anything.
+//! Buttons that open a terminal or Explorer/Finder. Nothing here is a shell string: arguments are always a list;
+//! the PowerShell text goes through `-EncodedCommand`, the macOS command is one `osascript` argument.
+//! Only `launch_terminal`, `open_explorer` and `reveal` spawn anything.
 use base64::Engine;
 use std::path::{Path, PathBuf};
 
@@ -10,6 +11,16 @@ pub const MODES: [&str; 6] = ["alpha", "sniff", "dig", "fetch", "nose", "trail"]
 pub fn ps_quote(s: &str) -> String {
     let body: String = s.chars().map(|c| if matches!(c, '\'' | '\u{2018}' | '\u{2019}' | '\u{201A}' | '\u{201B}') { "''".to_string() } else { c.to_string() }).collect();
     format!("'{body}'")
+}
+
+/// POSIX sh single-quoted string: only `'` needs care, written as `'\''`.
+pub fn sh_quote(s: &str) -> String {
+    format!("'{}'", s.replace('\'', r"'\''"))
+}
+
+/// The quoting of the shell the terminal runs: PowerShell on Windows, sh elsewhere.
+pub fn quote(s: &str) -> String {
+    if cfg!(windows) { ps_quote(s) } else { sh_quote(s) }
 }
 
 /// An existing absolute folder whose name cannot break out of the `wt` command line.
@@ -50,7 +61,7 @@ pub fn start_command(mode: &str, goal: &str) -> Result<String, String> {
     if !MODES.contains(&mode) {
         return Err(format!("Unknown kind of hunt: {mode}"));
     }
-    // claude is a PowerShell shim that passes the text on to a native process: keep ASCII double quotes and
+    // On Windows claude is a PowerShell shim that passes the text on to a native process: keep ASCII double quotes and
     // trailing backslashes out of that command line (a typographic quote reads the same to the alpha).
     let goal = goal.trim().replace("\r\n", " ").replace(['\n', '\r'], " ").replace('"', "\u{201D}");
     let goal = goal.trim_end_matches('\\').trim_end();
@@ -58,7 +69,7 @@ pub fn start_command(mode: &str, goal: &str) -> Result<String, String> {
     if n == 0 || n > 2000 {
         return Err("Write a goal of 1 to 2000 characters.".into());
     }
-    Ok(format!("claude {}", ps_quote(&format!("/bloodhound:{mode} {goal}"))))
+    Ok(format!("claude {}", quote(&format!("/bloodhound:{mode} {goal}"))))
 }
 
 /// Base64 of the UTF-16LE text, as `pwsh -EncodedCommand` wants it.
@@ -94,9 +105,23 @@ pub fn launch_terminal(dir: &Path, ps: &str) -> Result<(), String> {
         .map_err(|e| format!("Could not open a terminal (wt.exe and PowerShell both failed): {e}"))
 }
 
-#[cfg(not(windows))]
-pub fn launch_terminal(_dir: &Path, _ps: &str) -> Result<(), String> {
-    Err("Launching a terminal is only built for Windows so far.".into())
+/// Arguments for `osascript`. The command travels as a script argument (`item 1 of argv`), never inside
+/// AppleScript text, so it needs no AppleScript escaping. A new Terminal window runs the user's login shell.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))] // only spawned on macOS; the tests run it everywhere
+pub fn osascript_args(dir: &Path, cmd: &str) -> Vec<String> {
+    let line = format!("cd {} && {cmd}", sh_quote(&dir.to_string_lossy()));
+    ["-e", "on run argv", "-e", "tell application \"Terminal\"", "-e", "activate", "-e", "do script (item 1 of argv)", "-e", "end tell", "-e", "end run"]
+        .map(String::from).into_iter().chain([line]).collect()
+}
+
+#[cfg(target_os = "macos")]
+pub fn launch_terminal(dir: &Path, cmd: &str) -> Result<(), String> {
+    std::process::Command::new("osascript").args(osascript_args(dir, cmd)).spawn().map(|_| ()).map_err(|e| format!("Could not open Terminal: {e}"))
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
+pub fn launch_terminal(_dir: &Path, _cmd: &str) -> Result<(), String> {
+    Err("Launching a terminal is only built for Windows and macOS so far.".into())
 }
 
 #[cfg(windows)]
@@ -117,14 +142,24 @@ pub fn reveal(path: &Path) -> Result<(), String> {
         .map_err(|e| format!("Could not open Explorer: {e}"))
 }
 
-#[cfg(not(windows))]
-pub fn reveal(_path: &Path) -> Result<(), String> {
-    Err("Showing a file is only built for Windows so far.".into())
+#[cfg(target_os = "macos")]
+pub fn reveal(path: &Path) -> Result<(), String> {
+    std::process::Command::new("open").arg("-R").arg(path).spawn().map(|_| ()).map_err(|e| format!("Could not open Finder: {e}"))
 }
 
-#[cfg(not(windows))]
+#[cfg(target_os = "macos")]
+pub fn open_explorer(path: &Path) -> Result<(), String> {
+    std::process::Command::new("open").arg(path).spawn().map(|_| ()).map_err(|e| format!("Could not open Finder: {e}"))
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
+pub fn reveal(_path: &Path) -> Result<(), String> {
+    Err("Showing a file is only built for Windows and macOS so far.".into())
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
 pub fn open_explorer(_path: &Path) -> Result<(), String> {
-    Err("Opening a folder is only built for Windows so far.".into())
+    Err("Opening a folder is only built for Windows and macOS so far.".into())
 }
 
 #[cfg(test)]
@@ -136,6 +171,19 @@ mod tests {
         assert_eq!(ps_quote("it's \u{2018}x\u{2019}"), "'it''s ''x'''");
         assert_eq!(ps_quote("\u{201A}\u{201B}"), "''''''");
         assert_eq!(ps_quote("a; $(x) \"q\" `t"), "'a; $(x) \"q\" `t'");
+    }
+
+    #[test]
+    fn sh_quote_escapes_single_quotes() {
+        assert_eq!(sh_quote("it's"), r"'it'\''s'");
+        assert_eq!(sh_quote("a; $(x) `t' 'q'"), r"'a; $(x) `t'\'' '\''q'\'''");
+    }
+
+    #[test]
+    fn osascript_runs_cd_then_command() {
+        let a = osascript_args(Path::new("/work/my 'app'"), "claude");
+        assert_eq!(a.last().unwrap(), r"cd '/work/my '\''app'\''' && claude");
+        assert!(a.contains(&"do script (item 1 of argv)".to_string()) && a.contains(&"tell application \"Terminal\"".to_string()));
     }
 
     #[test]
@@ -152,9 +200,9 @@ mod tests {
         assert!(start_command("rm", "x").is_err());
         assert!(start_command("sniff", "  \n ").is_err());
         assert!(start_command("sniff", &"x".repeat(2001)).is_err());
-        assert_eq!(start_command("sniff", " fix it's\r\nnow ").unwrap(), "claude '/bloodhound:sniff fix it''s now'");
-        assert!(start_command("alpha", "a; $(calc) \u{2019}").unwrap().ends_with("a; $(calc) '''"));
-        assert_eq!(start_command("nose", "say \"hi\" \\\\").unwrap(), "claude '/bloodhound:nose say \u{201D}hi\u{201D}'");
+        assert_eq!(start_command("sniff", " fix it's\r\nnow ").unwrap(), format!("claude {}", quote("/bloodhound:sniff fix it's now")));
+        assert!(start_command("alpha", "a; $(calc) \u{2019}").unwrap().ends_with(&quote("a; $(calc) \u{2019}")[1..]));
+        assert_eq!(start_command("nose", "say \"hi\" \\\\").unwrap(), format!("claude {}", quote("/bloodhound:nose say \u{201D}hi\u{201D}")));
     }
 
     #[cfg(windows)]

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Without it macOS silently refuses the osascript that opens Terminal for Attach, Resume, Start and Stop. -->
+  <key>NSAppleEventsUsageDescription</key>
+  <string>Bloodhound Desk opens a Terminal window to attach to, resume, start or stop a hunt.</string>
+</dict>
+</plist>
