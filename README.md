@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://github.com/t1mvdploeg/bloodhound-desk/actions/workflows/ci.yml"><img src="https://github.com/t1mvdploeg/bloodhound-desk/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
   <img src="https://img.shields.io/badge/Tauri-2-24C8DB" alt="Tauri 2">
-  <img src="https://img.shields.io/badge/version-0.2.1-FA5252" alt="version 0.2.1">
+  <img src="https://img.shields.io/badge/version-0.2.2-FA5252" alt="version 0.2.2">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 

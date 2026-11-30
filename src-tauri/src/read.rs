@@ -450,6 +450,30 @@ pub fn local_path(p: &Path) -> bool {
     }
 }
 
+/// `<project>/.claude/worktrees/reports-<run>` -> `<project>`: the report worktree that plugin 0.8 makes per hunt.
+fn report_project(cwd: &str) -> Option<PathBuf> {
+    let wt = Path::new(cwd);
+    let trees = wt.parent()?;
+    let claude = trees.parent()?;
+    let ok = wt.file_name()?.to_string_lossy().starts_with("reports-") && trees.file_name()? == "worktrees" && claude.file_name()? == ".claude";
+    if ok { claude.parent().map(Path::to_path_buf) } else { None }
+}
+
+/// The folder a pack's report is in: its cwd, or the project once the alpha moved the report out of the report
+/// worktree: the pack is approved, or the worktree is gone (an early stop). None when a path check fails.
+fn report_base(v: &Value, cwd: &str, report: &str) -> Option<String> {
+    let ok = |b: &Path| local_path(b) && no_links(b, Path::new(report));
+    let wt = Path::new(cwd);
+    if !report_ok(report) || !ok(wt) {
+        return None;
+    }
+    let gone = |p: &Path| fs::symlink_metadata(p).is_err();
+    match report_project(cwd) {
+        Some(project) if gone(&wt.join(report)) && (s(v, "status").as_deref() == Some("approved") || gone(wt)) => ok(&project).then(|| project.to_string_lossy().into_owned()),
+        _ => Some(cwd.to_string()),
+    }
+}
+
 fn full_pack(v: &Value, stem: &str, l: &Loaded, now: i64) -> Pack {
     let mut p = pack_base(v, stem, l, now);
     p.verdict = read_json(&l.dir.join("verdicts").join(format!("{stem}.json"))).map(|x| Verdict {
@@ -459,14 +483,12 @@ fn full_pack(v: &Value, stem: &str, l: &Loaded, now: i64) -> Pack {
         at: s(&x, "at"),
     });
     if let (Some(cwd), Some(report)) = (p.cwd.clone(), p.report.clone())
-        && local_path(Path::new(&cwd))
-        && report_ok(&report)
-        && no_links(Path::new(&cwd), Path::new(&report))
+        && let Some(base) = report_base(v, &cwd, &report)
     {
-        p.findings = load_findings(&cwd, &report);
+        p.findings = load_findings(&base, &report);
         // Packs of one run may share a report folder: leave out the subfolders named after the other packs.
         let skip: Vec<String> = l.packs.iter().map(|(n, _)| n.clone()).filter(|n| *n != p.name && *n != stem).collect();
-        if let Some(folder) = Path::new(&cwd).join(&report).parent() {
+        if let Some(folder) = Path::new(&base).join(&report).parent() {
             collect_images(folder, 0, &skip, &mut p.screens);
         }
     }
@@ -477,10 +499,8 @@ fn full_pack(v: &Value, stem: &str, l: &Loaded, now: i64) -> Pack {
 fn overview_of(l: &Loaded) -> Option<String> {
     l.packs.iter().find_map(|(_, v)| {
         let (cwd, report) = (s(v, "cwd")?, s(v, "report")?);
-        if !(local_path(Path::new(&cwd)) && report_ok(&report) && no_links(Path::new(&cwd), Path::new(&report))) {
-            return None;
-        }
-        let p = Path::new(&cwd).join(&report).parent()?.join("overview.md");
+        let base = report_base(v, &cwd, &report)?;
+        let p = Path::new(&base).join(&report).parent()?.join("overview.md");
         // Plain file only, and no `.tmp` fallback: the pack's folder is not the plugin's.
         if !fs::symlink_metadata(&p).is_ok_and(|m| m.file_type().is_file()) {
             return None;
@@ -780,6 +800,51 @@ mod tests {
         fs::write(base.join("projects/demo-shop/docs/release/sniff-probe/bugs.findings.json.tmp"), good).unwrap();
         let d = get_run_in(&root, id, now_ms()).unwrap();
         assert!(d.packs.iter().find(|p| p.name == "bugs").unwrap().findings.is_none());
+    }
+
+    #[test]
+    fn a_moved_report_is_read_from_the_project_once_approved() {
+        let (root, base) = materialize("moved");
+        let project = slash(&base.join("projects/demo-shop"));
+        let wt = format!("{project}/.claude/worktrees/reports-{SNIFF}");
+        let packs = root.join("runs").join(SNIFF).join("pack");
+        let set = |status: &str| {
+            for e in fs::read_dir(&packs).unwrap().flatten() {
+                let mut v: Value = serde_json::from_str(&fs::read_to_string(e.path()).unwrap()).unwrap();
+                v["cwd"] = wt.clone().into();
+                v["status"] = status.into();
+                fs::write(e.path(), v.to_string()).unwrap();
+            }
+        };
+        let bugs = |d: &RunDetail| d.packs.iter().find(|p| p.name == "bugs").unwrap().findings.is_some();
+        set("approved");
+        let d = get_run_in(&root, SNIFF, now_ms()).unwrap();
+        assert!(bugs(&d) && d.overview.is_some());
+        assert_eq!(d.packs.iter().find(|p| p.name == "order-total").unwrap().screens.len(), 3);
+        // Not approved, but the worktree is gone: an early stop moved its report too.
+        set("working");
+        assert!(bugs(&get_run_in(&root, SNIFF, now_ms()).unwrap()));
+        // Not approved while the worktree is there: a report in the project is not this pack's.
+        fs::create_dir_all(&wt).unwrap();
+        let d = get_run_in(&root, SNIFF, now_ms()).unwrap();
+        assert!(!bugs(&d) && d.overview.is_none());
+        // Approved but not moved yet: the worktree's own report wins.
+        set("approved");
+        let dir = Path::new(&wt).join("docs/release/sniff-probe");
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(dir.join("bugs.md"), "new").unwrap();
+        assert!(!bugs(&get_run_in(&root, SNIFF, now_ms()).unwrap()));
+    }
+
+    #[test]
+    fn only_a_report_worktree_has_a_project_behind_it() {
+        let p = |c: &str| report_project(c).map(|p| slash(&p));
+        assert_eq!(p("/p/.claude/worktrees/reports-r1/").as_deref(), Some("/p"));
+        // A project that is itself a worktree: its own folder, not the main checkout.
+        assert_eq!(p("/p/.claude/worktrees/foo/.claude/worktrees/reports-r1").as_deref(), Some("/p/.claude/worktrees/foo"));
+        for c in ["/p", "/p/.claude/worktrees/bh-x", "/p/worktrees/reports-r1", "/p/.claude/worktrees/reports-r1/sub"] {
+            assert_eq!(p(c), None, "{c}");
+        }
     }
 
     #[test]
