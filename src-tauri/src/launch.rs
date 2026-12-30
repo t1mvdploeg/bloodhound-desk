@@ -4,7 +4,7 @@
 use base64::Engine;
 use std::path::{Path, PathBuf};
 
-pub const MODES: [&str; 6] = ["alpha", "sniff", "dig", "fetch", "nose", "trail"];
+pub const MODES: [&str; 6] = ["alpha", "sniff", "dig", "fetch", "sniff code", "sniff app"];
 
 /// PowerShell single-quoted string. PowerShell also reads the typographic single quotes as quotes, so every
 /// kind becomes an escaped ASCII quote (`''`); the typographic mark turns into a plain apostrophe.
@@ -202,7 +202,7 @@ mod tests {
         assert!(start_command("sniff", &"x".repeat(2001)).is_err());
         assert_eq!(start_command("sniff", " fix it's\r\nnow ").unwrap(), format!("claude {}", quote("/bloodhound:sniff fix it's now")));
         assert!(start_command("alpha", "a; $(calc) \u{2019}").unwrap().ends_with(&quote("a; $(calc) \u{2019}")[1..]));
-        assert_eq!(start_command("nose", "say \"hi\" \\\\").unwrap(), format!("claude {}", quote("/bloodhound:nose say \u{201D}hi\u{201D}")));
+        assert_eq!(start_command("sniff code", "say \"hi\" \\\\").unwrap(), format!("claude {}", quote("/bloodhound:sniff code say \u{201D}hi\u{201D}")));
     }
 
     #[cfg(windows)]

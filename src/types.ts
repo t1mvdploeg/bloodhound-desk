@@ -111,7 +111,7 @@ export interface RunDetail {
   overview: string | null
 }
 
-export type StartMode = 'alpha' | 'sniff' | 'dig' | 'fetch' | 'nose' | 'trail'
+export type StartMode = 'alpha' | 'sniff' | 'dig' | 'fetch' | 'sniff code' | 'sniff app'
 
 /** Everything the UI may ask of the backend. `tauriApi` and `demoApi` (fixtures/demo.json, plain browser) both implement it. */
 export interface Api {

@@ -82,7 +82,7 @@ Each button opens a terminal, a folder or a file, except Stop hunt, Export and t
 | --- | --- |
 | Attach | `claude attach <session>` for that pack, in the pack's folder |
 | Resume alpha | `claude --resume <session>` for a finished hunt |
-| New hunt | `claude '/bloodhound:<kind> <goal>'` in the folder you pick (`nose`, the code review, needs plugin 0.7) |
+| New hunt | `claude '/bloodhound:<kind> <goal>'` in the folder you pick (`sniff code` and `sniff app` need plugin 0.18) |
 | Stop hunt | asks the alpha to stop, through `~/.claude/bloodhound/stop-request.json`; it picks the request up within 30 s. A hunt whose alpha is dead opens a terminal with `/bloodhound-stop` instead |
 | Export | saves the report as one standalone HTML file in your Downloads folder (`bloodhound-<id>.html`, no scripts, no network); Show in folder selects it |
 | Open folder | the hunt's folder in Explorer or Finder |

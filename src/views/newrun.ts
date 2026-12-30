@@ -3,9 +3,9 @@ import { type Ctx, h } from './common'
 
 const MODES: { mode: StartMode; hint: string; goal: string }[] = [
   { mode: 'alpha', hint: 'Any goal: one session directs packs and approves their work', goal: 'Add dark mode to the settings page' },
-  { mode: 'sniff', hint: 'Release check: review, user test, tests and leak check', goal: 'all' },
-  { mode: 'nose', hint: 'Code review from several angles, every finding confirmed', goal: 'all' },
-  { mode: 'trail', hint: 'Test a site as a user, one flow per pack, with screens', goal: 'http://localhost:5173 checkout' },
+  { mode: 'sniff', hint: 'Can this ship? Code, user test, tests and leak check', goal: 'all' },
+  { mode: 'sniff code', hint: 'Only the code: a review from several angles', goal: 'all' },
+  { mode: 'sniff app', hint: 'Only the app: used like a visitor, with screens', goal: 'http://localhost:5173 checkout' },
   { mode: 'fetch', hint: 'Deep research with sources, one pack per domain', goal: 'Which Rust crates read EXIF data?' },
   { mode: 'dig', hint: 'Reverse engineer an app, binary, package or site', goal: 'path/to/app.exe' },
 ]
